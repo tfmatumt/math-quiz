@@ -3,29 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>数値の指数・累乗根マスター（高専1年 数学）</title>
+  <title>指数マスター（高専1年 数学）</title>
   <style>
     :root {
-      --primary: #4F46E5;
-      --primary-dark: #3730A3;
-      --primary-light: #EEF2FF;
-      --accent: #0D9488;
-      --accent-light: #F0FDFA;
-      --success: #10B981;
-      --success-bg: #ECFDF5;
-      --danger: #EF4444;
-      --danger-bg: #FEF2F2;
-      --bg-page: #F1F5F9;
+      --primary: #FF6B00;
+      --primary-light: #FF8E3C;
+      --primary-bg: #FFF4EC;
+      --primary-border: #FFD6B8;
+      --success: #00B981;
+      --success-bg: #E6F8F3;
+      --danger: #F04438;
+      --danger-bg: #FEF3F2;
+      --bg-body: #F5F7FA;
       --bg-card: #FFFFFF;
-      --text-main: #0F172A;
-      --text-sub: #475569;
-      --text-muted: #94A3B8;
-      --border: #E2E8F0;
-      --radius-xl: 22px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --text-main: #1A202C;
+      --text-sub: #4A5568;
+      --text-muted: #A0AEC0;
+      --border-color: #E2E8F0;
+      --radius-lg: 18px;
+      --radius-sm: 12px;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-lg: 0 14px 30px rgba(79, 70, 229, 0.14);
+      --shadow-md: 0 10px 25px rgba(255, 107, 0, 0.18);
     }
 
     * {
@@ -37,7 +35,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-      background-color: var(--bg-page);
+      background-color: var(--bg-body);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -48,119 +46,146 @@
     /* ヘッダー */
     header {
       width: 100%;
-      max-width: 600px;
-      padding: 16px 20px;
+      max-width: 560px;
+      padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .logo-wrap {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .logo-badge {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      font-family: "STIX Two Math", "Times New Roman", serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 6px 11px;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
-    }
-
-    .logo-title {
       font-weight: 900;
-      font-size: 1.08rem;
-      letter-spacing: -0.01em;
+      font-size: 1.12rem;
+      color: var(--text-main);
     }
 
-    .sound-toggle {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      cursor: pointer;
+    .brand-icon {
+      background: var(--primary);
+      color: white;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      font-family: "STIX Two Math", "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      box-shadow: 0 3px 8px rgba(255, 107, 0, 0.28);
+    }
+
+    .sound-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
       box-shadow: var(--shadow-sm);
+    }
+
+    .sound-btn.muted {
+      opacity: 0.65;
     }
 
     main {
       width: 100%;
-      max-width: 600px;
-      padding: 4px 20px 40px;
+      max-width: 560px;
+      padding: 4px 18px 36px;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
 
-    .view {
+    .screen {
       display: none;
       flex-direction: column;
       flex: 1;
-      animation: slideUp 0.24s ease-out;
+      animation: fadeIn 0.22s ease-out;
     }
 
-    .view.active {
+    .screen.active {
       display: flex;
     }
 
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* ==========================================================================
-       TeX風数式組版エンジン（数値・分数・累乗根・カッコ対応）
+       数式レンダリング専用CSS（TeX品質の完全オフライン数式組版）
        ========================================================================== */
     .tex-math {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", serif;
-      line-height: 1.1;
+      line-height: 1.08;
       vertical-align: middle;
+      font-feature-settings: "kern" 1, "liga" 1;
       letter-spacing: 0.01em;
     }
 
-    .tex-num { font-style: normal; }
-    .tex-var { font-style: italic; padding-right: 0.04em; }
-    .tex-op { font-style: normal; margin: 0 0.24em; }
-    .tex-dot { font-style: normal; margin: 0 0.16em; font-weight: 700; }
-    .tex-paren { font-style: normal; font-weight: 400; }
+    .tex-var {
+      font-style: italic;
+      padding-right: 0.04em;
+    }
 
+    .tex-num {
+      font-style: normal;
+    }
+
+    .tex-op {
+      font-style: normal;
+      margin: 0 0.22em;
+    }
+
+    .tex-dot {
+      font-style: normal;
+      margin: 0 0.16em;
+      font-weight: 700;
+    }
+
+    .tex-paren {
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    /* TeXスタイル縦積み分数 */
     .tex-frac {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       vertical-align: middle;
-      margin: 0 0.14em;
-      font-size: 0.85em;
+      margin: 0 0.12em;
+      font-size: 0.84em;
     }
 
     .tex-frac-num {
-      padding: 0 0.28em 0.14em;
+      padding: 0 0.26em 0.14em;
       border-bottom: 0.068em solid currentColor;
       text-align: center;
-      line-height: 1.04;
+      line-height: 1.02;
       width: 100%;
     }
 
     .tex-frac-den {
-      padding: 0.16em 0.28em 0;
+      padding: 0.16em 0.26em 0;
       text-align: center;
-      line-height: 1.04;
+      line-height: 1.02;
       width: 100%;
     }
 
+    /* 上付き指数 */
     .tex-pow {
       display: inline-flex;
       align-items: flex-start;
@@ -169,8 +194,8 @@
     .tex-exp {
       font-size: 0.62em;
       line-height: 1;
-      margin-left: 0.06em;
-      margin-top: -0.34em;
+      margin-left: 0.05em;
+      margin-top: -0.32em;
       display: inline-flex;
       align-items: center;
     }
@@ -179,21 +204,19 @@
       font-size: 0.84em;
       margin: 0 0.06em;
     }
-
     .tex-exp .tex-frac-num {
       border-bottom-width: 0.075em;
       padding: 0 0.18em 0.1em;
     }
-
     .tex-exp .tex-frac-den {
       padding: 0.12em 0.18em 0;
     }
-
     .tex-exp-minus {
       margin-right: 0.08em;
       font-style: normal;
     }
 
+    /* 累乗根（SVG根号＋上線 vinculum＋左上くぼみの次数配置） */
     .tex-root {
       display: inline-flex;
       align-items: stretch;
@@ -205,7 +228,7 @@
     .tex-root-index {
       font-size: 0.54em;
       font-style: normal;
-      font-weight: 700;
+      font-weight: 600;
       align-self: flex-start;
       margin-right: -0.34em;
       margin-top: 0.04em;
@@ -225,184 +248,221 @@
 
     .tex-radicand {
       border-top: 0.068em solid currentColor;
-      padding: 0.12em 0.22em 0 0.1em;
+      padding: 0.12em 0.2em 0 0.1em;
       display: inline-flex;
       align-items: center;
       margin-top: 0.065em;
     }
 
-    /* 大きな括弧 \left( ... \right) */
-    .tex-big-paren-wrap {
-      display: inline-flex;
-      align-items: center;
-    }
-    .tex-big-paren {
-      font-size: 1.75em;
-      line-height: 0.9;
-      font-weight: 300;
-      transform: scaleY(1.12);
-      margin: 0 0.04em;
-    }
-
-    .exp-box .tex-math,
-    .review-tip .tex-math {
-      font-size: 1.12em;
+    /* 解説テキスト内のインラインTeX */
+    .feedback-text .tex-math,
+    .review-exp .tex-math {
+      font-size: 1.15em;
       margin: 0 2px;
-      color: #0F172A;
+      color: #111111;
     }
 
     /* ==========================================================================
-       1. ホーム（設定）画面
+       1. スタート画面（シンプル＆洗練されたmikanスタイル）
        ========================================================================== */
-    .banner-card {
-      background: linear-gradient(135deg, #312E81 0%, #4F46E5 55%, #0D9488 100%);
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: white;
-      border-radius: var(--radius-xl);
-      padding: 28px 24px;
+      border-radius: var(--radius-lg);
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
       margin-bottom: 18px;
-      box-shadow: var(--shadow-lg);
       position: relative;
       overflow: hidden;
     }
 
-    .banner-deco {
+    .hero-watermark {
       position: absolute;
-      right: 16px;
-      bottom: -8px;
-      font-size: 4.5rem;
-      opacity: 0.14;
+      right: 12px;
+      bottom: -14px;
+      font-size: 6.4rem;
+      opacity: 0.16;
       pointer-events: none;
       user-select: none;
+      color: #ffffff;
+      line-height: 1;
     }
 
-    .banner-pill {
+    .hero-badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(4px);
-      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
     }
 
-    .banner-title {
-      font-size: 1.65rem;
+    .hero-title {
+      font-size: 2rem;
       font-weight: 900;
-      margin-bottom: 6px;
-      line-height: 1.25;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
     }
 
-    .banner-desc {
-      font-size: 0.88rem;
-      opacity: 0.92;
+    .hero-subtitle {
+      font-size: 0.92rem;
+      opacity: 0.95;
       line-height: 1.5;
     }
 
-    .panel-box {
+    .guide-card {
       background: var(--bg-card);
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-lg);
       padding: 20px;
-      border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
-      margin-bottom: 20px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 22px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 12px;
     }
 
-    .field-label {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text-sub);
-      margin-bottom: 8px;
+    .guide-item {
       display: flex;
-      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.5;
     }
 
-    .cat-list {
+    .guide-icon {
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-weight: 900;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.88rem;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* スタート画面 カスタマイズ設定パネル */
+    .settings-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .setting-group {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .cat-btn {
-      background: var(--bg-page);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      cursor: pointer;
+    .setting-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-sub);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: all 0.15s ease;
-      text-align: left;
     }
 
-    .cat-btn.active {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-
-    .cat-info-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 2px;
-    }
-
-    .cat-btn.active .cat-info-title {
-      color: var(--primary-dark);
-    }
-
-    .cat-info-ex {
-      font-size: 0.78rem;
-      color: var(--text-sub);
-    }
-
-    .cat-badge {
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--text-sub);
-      flex-shrink: 0;
-    }
-
-    .cat-btn.active .cat-badge {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .two-col {
+    .mode-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .four-col {
+    .mode-pill {
+      background: var(--bg-body);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+
+    .mode-pill .mode-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+
+    .mode-pill.active {
+      background: var(--primary-bg);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(255, 107, 0, 0.12);
+    }
+
+    .pill-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .pill-row-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
 
-    .chip-btn {
-      background: var(--bg-page);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 8px;
-      font-size: 0.86rem;
+    .option-pill {
+      background: var(--bg-body);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 9px 6px;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--text-sub);
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
 
-    .four-col .chip-btn {
+    .pill-row-4 .option-pill {
       padding: 8px 4px;
       font-size: 0.8rem;
       display: flex;
@@ -411,163 +471,188 @@
       gap: 2px;
     }
 
-    .four-col .chip-btn .sub-txt {
+    .pill-row-4 .option-pill .sub-hint {
       font-size: 0.68rem;
       font-weight: 700;
       opacity: 0.8;
     }
 
-    .chip-btn.active {
-      background: var(--primary-light);
+    .option-pill.active {
+      background: var(--primary-bg);
       border-color: var(--primary);
-      color: var(--primary-dark);
-    }
-
-    .launch-btn {
-      width: 100%;
-      background: linear-gradient(135deg, var(--primary) 0%, #6366F1 100%);
-      color: white;
-      border: none;
-      border-radius: var(--radius-xl);
-      padding: 18px;
-      font-size: 1.12rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: var(--shadow-lg);
-      transition: transform 0.12s ease;
-    }
-
-    .launch-btn:active {
-      transform: scale(0.98);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(255, 107, 0, 0.12);
     }
 
     /* ==========================================================================
-       2. 4択スピードクイズ画面
+       2. クイズプレイ画面
        ========================================================================== */
-    .top-status {
+    .quiz-top-bar {
       display: flex;
       align-items: center;
       gap: 12px;
       margin-bottom: 10px;
     }
 
-    .icon-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
+    .quit-btn {
       background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 0.95rem;
       font-weight: 800;
       color: var(--text-sub);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
-    .bar-bg {
+    .progress-track {
       flex: 1;
-      height: 9px;
+      height: 10px;
       background: #E2E8F0;
       border-radius: 999px;
       overflow: hidden;
     }
 
-    .bar-fill {
+    .progress-fill {
       height: 100%;
       width: 0%;
       background: var(--primary);
+      border-radius: 999px;
       transition: width 0.25s ease;
     }
 
-    .count-label {
-      font-size: 0.85rem;
+    .progress-text {
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--text-sub);
-      min-width: 48px;
+      min-width: 46px;
       text-align: right;
     }
 
-    .timer-line {
-      height: 5px;
+    .timer-track {
+      width: 100%;
+      height: 6px;
       background: #E2E8F0;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 14px;
     }
 
-    .timer-inner {
+    .timer-fill {
       height: 100%;
       width: 100%;
-      background: var(--accent);
+      background: var(--success);
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
     }
 
-    .timer-inner.warn { background: #F59E0B; }
-    .timer-inner.crit { background: var(--danger); }
+    .timer-fill.warning { background: #F59E0B; }
+    .timer-fill.danger { background: var(--danger); }
 
-    .problem-stage {
+    .question-card {
       background: var(--bg-card);
-      border-radius: var(--radius-xl);
-      padding: 26px 20px 30px;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px 30px;
       min-height: 185px;
-      border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
       margin-bottom: 16px;
+      overflow: hidden;
     }
 
-    .problem-instruction {
+    .direction-tag {
       position: absolute;
-      top: 13px;
-      left: 16px;
-      background: var(--accent-light);
-      color: var(--accent);
+      top: 12px;
+      left: 14px;
+      background: var(--primary-bg);
+      color: var(--primary);
       font-size: 0.78rem;
       font-weight: 800;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
-    .streak-pill {
+    .combo-badge {
       position: absolute;
-      top: 13px;
-      right: 16px;
-      background: #FEF3C7;
-      color: #B45309;
-      font-size: 0.76rem;
+      top: 12px;
+      right: 14px;
+      background: #FEF08A;
+      color: #A16207;
+      font-size: 0.78rem;
       font-weight: 900;
       padding: 4px 10px;
       border-radius: 999px;
       opacity: 0;
-      transition: opacity 0.2s;
+      transform: scale(0.8);
+      transition: opacity 0.2s, transform 0.2s;
     }
 
-    .streak-pill.show { opacity: 1; }
+    .combo-badge.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
 
-    .problem-expr {
-      font-size: 2.5rem;
-      margin-top: 14px;
+    .combo-badge.pop {
+      animation: popScale 0.28s ease;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.85); }
+      50% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    .question-math {
+      font-size: 2.65rem;
+      margin-top: 16px;
       color: var(--text-main);
     }
 
-    .options-grid {
+    .judge-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .judge-overlay.show { opacity: 1; }
+    .judge-overlay.correct { background: rgba(0, 185, 129, 0.12); color: var(--success); }
+    .judge-overlay.wrong { background: rgba(240, 68, 56, 0.12); color: var(--danger); }
+
+    .judge-mark {
+      font-size: 6.5rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .choices-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
       margin-bottom: 14px;
     }
 
-    .opt-card {
+    .choice-btn {
       background: var(--bg-card);
-      border: 2px solid var(--border);
+      border: 2px solid var(--border-color);
       border-radius: var(--radius-lg);
-      min-height: 84px;
+      min-height: 86px;
       padding: 12px 10px;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       color: var(--text-main);
       cursor: pointer;
       display: flex;
@@ -575,31 +660,35 @@
       justify-content: center;
       position: relative;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.1s ease, border-color 0.15s ease;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .opt-card:hover:not(:disabled) {
-      border-color: var(--primary);
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary-light);
       transform: translateY(-2px);
     }
 
-    .opt-card.is-right {
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .choice-btn.correct-ans {
       background: var(--success-bg);
       border-color: var(--success);
       color: #065F46;
     }
 
-    .opt-card.is-wrong {
+    .choice-btn.wrong-ans {
       background: var(--danger-bg);
       border-color: var(--danger);
       color: #991B1B;
     }
 
-    .opt-card.is-faded {
-      opacity: 0.42;
+    .choice-btn.dimmed {
+      opacity: 0.45;
     }
 
-    .opt-num {
+    .key-hint {
       position: absolute;
       top: 8px;
       left: 10px;
@@ -608,41 +697,51 @@
       color: var(--text-muted);
     }
 
-    .exp-box {
+    .feedback-panel {
       display: none;
       border-radius: var(--radius-lg);
       padding: 16px 18px;
-      animation: slideUp 0.18s ease-out;
+      animation: fadeIn 0.18s ease-out;
     }
 
-    .exp-box.show { display: block; }
-    .exp-box.ok { background: var(--success-bg); border: 1.5px solid #A7F3D0; }
-    .exp-box.ng { background: var(--danger-bg); border: 1.5px solid #FECACA; }
+    .feedback-panel.visible {
+      display: block;
+    }
 
-    .exp-title {
+    .feedback-panel.is-correct {
+      background: var(--success-bg);
+      border: 1.5px solid #A7F3D0;
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--danger-bg);
+      border: 1.5px solid #FECACA;
+    }
+
+    .feedback-header {
       font-weight: 900;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       margin-bottom: 6px;
     }
 
-    .exp-box.ok .exp-title { color: #065F46; }
-    .exp-box.ng .exp-title { color: #991B1B; }
+    .feedback-panel.is-correct .feedback-header { color: #065F46; }
+    .feedback-panel.is-wrong .feedback-header { color: #991B1B; }
 
-    .exp-body {
+    .feedback-text {
       font-size: 0.9rem;
-      line-height: 1.65;
+      line-height: 1.6;
       color: var(--text-main);
     }
 
-    .proceed-btn {
+    .next-btn {
       width: 100%;
       margin-top: 14px;
       background: var(--text-main);
-      color: #fff;
+      color: white;
       border: none;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       padding: 13px;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -650,19 +749,19 @@
     /* ==========================================================================
        3. リザルト画面
        ========================================================================== */
-    .summary-card {
+    .result-hero {
       background: var(--bg-card);
-      border-radius: var(--radius-xl);
-      padding: 28px 20px;
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
       text-align: center;
-      border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
       margin-bottom: 16px;
     }
 
-    .grade-circle {
-      width: 76px;
-      height: 76px;
+    .rank-badge {
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
       margin: 0 auto 12px;
       display: flex;
@@ -670,284 +769,323 @@
       justify-content: center;
       font-size: 2.3rem;
       font-weight: 900;
-      color: #fff;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+      color: white;
     }
 
-    .summary-heading {
-      font-size: 1.18rem;
+    .rank-S { background: linear-gradient(135deg, #F59E0B, #FBBF24); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35); }
+    .rank-A { background: linear-gradient(135deg, #FF6B00, #FF8E3C); box-shadow: 0 8px 20px rgba(255, 107, 0, 0.3); }
+    .rank-B { background: linear-gradient(135deg, #10B981, #34D399); }
+    .rank-C { background: linear-gradient(135deg, #64748B, #94A3B8); }
+
+    .result-message {
+      font-size: 1.15rem;
       font-weight: 900;
       margin-bottom: 18px;
     }
 
-    .kpi-grid {
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
-    .kpi-box {
-      background: var(--bg-page);
-      border-radius: var(--radius-md);
-      padding: 12px 6px;
+    .stat-item {
+      background: var(--bg-body);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .kpi-lbl {
+    .stat-label {
       font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-sub);
-      margin-bottom: 4px;
     }
 
-    .kpi-val {
+    .stat-value {
       font-size: 1.05rem;
       font-weight: 900;
+      color: var(--text-main);
     }
 
-    .action-stack {
+    .result-actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
       margin-bottom: 20px;
     }
 
-    .btn-revenge {
-      background: linear-gradient(135deg, #E11D48, #F43F5E);
-      color: #fff;
+    .revenge-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #EF4444, #F97316);
+      color: white;
       border: none;
       border-radius: var(--radius-lg);
       padding: 16px;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 900;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.25);
     }
 
-    .btn-row {
+    .secondary-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .btn-outline {
+    .sec-btn {
       background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
       font-size: 0.92rem;
       font-weight: 800;
       color: var(--text-main);
       cursor: pointer;
     }
 
-    .mistake-list {
+    .review-section-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .review-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .mistake-item {
+    .review-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       padding: 14px 16px;
+      border: 1px solid var(--border-color);
     }
 
-    .mistake-top {
+    .review-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding-bottom: 8px;
+      justify-content: space-between;
       margin-bottom: 8px;
-      border-bottom: 1px dashed var(--border);
-      font-size: 1.3rem;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-color);
     }
 
-    .review-tip {
-      font-size: 0.85rem;
+    .review-q {
+      font-size: 1.35rem;
+    }
+
+    .review-ans-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.25rem;
+    }
+
+    .tag-wrong {
+      color: var(--danger);
+      text-decoration: line-through;
+      opacity: 0.8;
+    }
+
+    .tag-correct {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .review-exp {
+      font-size: 0.84rem;
       color: var(--text-sub);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
     @media (max-width: 480px) {
-      .problem-expr { font-size: 2.15rem; }
-      .opt-card { font-size: 1.32rem; min-height: 76px; }
-      .opt-num { display: none; }
+      .question-math { font-size: 2.3rem; }
+      .choice-btn { font-size: 1.35rem; min-height: 78px; }
+      .key-hint { display: none; }
     }
   </style>
 </head>
 <body>
 
+  <!-- ヘッダー -->
   <header>
-    <div class="logo-wrap">
-      <div class="logo-title">数値の指数マスター</div>
+    <div class="brand">
+      <div class="brand-icon">a<sup>r</sup></div>
+      <span>指数マスター</span>
     </div>
-    <button type="button" id="soundBtn" class="sound-toggle">
-      <span id="soundEmoji">🔊</span>
-      <span id="soundText">音あり</span>
+    <button id="soundToggleBtn" class="sound-btn" type="button" aria-label="効果音の切り替え">
+      <span id="soundIcon">🔊</span>
+      <span id="soundLabel">音あり</span>
     </button>
   </header>
 
   <main>
     <!-- ======================================================================
-         1. ホーム画面
+         1. スタート画面（シンプル＆カスタマイズ対応）
          ====================================================================== -->
-    <section id="homeView" class="view active">
-      <div class="banner-card">
-        <div class="banner-deco" aria-hidden="true">
-          <span class="tex-math"><span class="tex-pow"><span class="tex-num">8</span><span class="tex-exp"><span class="tex-frac"><span class="tex-frac-num"><span class="tex-num">2</span></span><span class="tex-frac-den"><span class="tex-num">3</span></span></span></span></span><span class="tex-op">=</span><span class="tex-num">4</span></span>
+    <section id="startScreen" class="screen active">
+      <div class="hero-card">
+        <div class="hero-watermark" aria-hidden="true">
+          <span class="tex-math"><span class="tex-pow"><span class="tex-var">a</span><span class="tex-exp"><span class="tex-var">r</span></span></span></span>
         </div>
-        <div class="banner-pill">高専1年 数学｜数値バージョン（全80問）</div>
-        <h1 class="banner-title">数値の指数・累乗根</h1>
-        <p class="banner-desc">具体的な数字の分数指数・負の指数・累乗根を<br>素早く計算＆変換できるようトレーニングしよう！</p>
+        <div class="hero-badge">高専1年 数学｜厳選100問ストック</div>
+        <h1 class="hero-title">指数マスター</h1>
+        <p class="hero-subtitle">累乗根・分数の相互変換から指数法則の計算まで<br>英単語アプリ感覚で反射レベルに定着させよう！</p>
       </div>
 
-      <div class="panel-box">
-        <div>
-          <div class="field-label">
-            <span>出題テーマを選択</span>
-            <span id="poolCountLabel" style="color: var(--primary);">対象: 80問</span>
+      <div class="settings-card">
+        <div class="setting-group">
+          <div class="setting-label">
+            <span>出題モード</span>
+            <span id="availableCountHint" style="color: var(--primary);">対象: 100問</span>
           </div>
-          <div class="cat-list" id="categorySelector">
-            <button type="button" class="cat-btn active" data-cat="all">
-              <div>
-                <div class="cat-info-title">全テーマ総合ミックス</div>
-                <div class="cat-info-ex">変換・値の計算・指数法則をバランスよく出題</div>
-              </div>
-              <span class="cat-badge" id="badgeAll">80問</span>
-            </button>
-            <button type="button" class="cat-btn" data-cat="convert">
-              <div>
-                <div class="cat-info-title">① 累乗根・分数 ⇔ p^r の変換</div>
-                <div class="cat-info-ex" id="exConvert">例: √2 ⇔ 2^(1/2), 1/√8 ⇔ 2^(-3/2)</div>
-              </div>
-              <span class="cat-badge" id="badgeConvert">30問</span>
-            </button>
-            <button type="button" class="cat-btn" data-cat="evaluate">
-              <div>
-                <div class="cat-info-title">② 数値の値を求める（簡単化）</div>
-                <div class="cat-info-ex" id="exEvaluate">例: 8^(2/3) = 4, 16^(-3/4) = 1/8</div>
-              </div>
-              <span class="cat-badge" id="badgeEvaluate">30問</span>
-            </button>
-            <button type="button" class="cat-btn" data-cat="calc">
-              <div>
-                <div class="cat-info-title">③ 数値の指数法則・累乗根の計算</div>
-                <div class="cat-info-ex" id="exCalc">例: 2^(1/2)・2^(3/2) = 4, ∛16 ÷ ∛2 = 2</div>
-              </div>
-              <span class="cat-badge" id="badgeCalc">20問</span>
-            </button>
-          </div>
-        </div>
-
-        <div>
-          <div class="field-label"><span>難易度</span></div>
-          <div class="four-col" id="levelSelector">
-            <button type="button" class="chip-btn active" data-level="all">
+          <div class="mode-grid" id="modeSelector">
+            <button type="button" class="mode-pill active" data-mode="all">
               <span>すべて</span>
-              <span class="sub-txt">全レベル</span>
+              <span class="mode-count" id="countModeAll">100問</span>
             </button>
-            <button type="button" class="chip-btn" data-level="basic">
-              <span>基礎</span>
-              <span class="sub-txt">基本変換</span>
+            <button type="button" class="mode-pill" data-mode="to_exp">
+              <span id="modeLabelToExp">分数・累乗根 → a^r</span>
+              <span class="mode-count" id="countModeToExp">32問</span>
             </button>
-            <button type="button" class="chip-btn" data-level="standard">
-              <span>標準</span>
-              <span class="sub-txt">分数・負数</span>
+            <button type="button" class="mode-pill" data-mode="from_exp">
+              <span id="modeLabelFromExp">a^r → 分数・累乗根</span>
+              <span class="mode-count" id="countModeFromExp">32問</span>
             </button>
-            <button type="button" class="chip-btn" data-level="advanced">
-              <span>応用</span>
-              <span class="sub-txt">複合・発展</span>
+            <button type="button" class="mode-pill" data-mode="laws">
+              <span>指数法則の計算</span>
+              <span class="mode-count" id="countModeLaws">36問</span>
             </button>
           </div>
         </div>
 
-        <div class="two-col">
-          <div>
-            <div class="field-label"><span>問題数</span></div>
-            <div class="two-col" id="numSelector">
-              <button type="button" class="chip-btn active" data-num="10">10問（標準）</button>
-              <button type="button" class="chip-btn" data-num="20">20問（特訓）</button>
-            </div>
+        <div class="setting-group">
+          <div class="setting-label"><span>難易度</span></div>
+          <div class="pill-row-4" id="levelSelector">
+            <button type="button" class="option-pill active" data-level="all">
+              <span>すべて</span>
+              <span class="sub-hint">全レベル</span>
+            </button>
+            <button type="button" class="option-pill" data-level="basic">
+              <span>基礎</span>
+              <span class="sub-hint">基本の形</span>
+            </button>
+            <button type="button" class="option-pill" data-level="standard">
+              <span>標準</span>
+              <span class="sub-hint">分母・分数</span>
+            </button>
+            <button type="button" class="option-pill" data-level="advanced">
+              <span>応用</span>
+              <span class="sub-hint">複雑な演算</span>
+            </button>
           </div>
-          <div id="timeSettingBlock">
-            <div class="field-label"><span>制限時間</span></div>
-            <div class="two-col" id="secSelector">
-              <button type="button" class="chip-btn active" data-sec="8">8秒（標準）</button>
-              <button type="button" class="chip-btn" data-sec="0">無制限</button>
-            </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>問題数</span></div>
+          <div class="pill-row" id="countSelector">
+            <button type="button" class="option-pill active" data-count="10">10問（標準）</button>
+            <button type="button" class="option-pill" data-count="20">20問（たっぷり）</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>1問あたりの制限時間</span></div>
+          <div class="pill-row" id="timeSelector">
+            <button type="button" class="option-pill active" data-time="7">7秒（標準）</button>
+            <button type="button" class="option-pill" data-time="0">無制限（じっくり）</button>
           </div>
         </div>
       </div>
 
-      <button type="button" id="startSessionBtn" class="launch-btn">スタート（10問）</button>
+      <button type="button" id="startBtn" class="primary-btn">スタート（10問挑戦）</button>
+      <p class="shortcut-hint">PCでは [1]〜[4] または [A]〜[D] キーでも即答できます</p>
     </section>
 
     <!-- ======================================================================
-         2. 4択クイズ画面
+         2. クイズプレイ画面
          ====================================================================== -->
-    <section id="quizView" class="view">
-      <div class="top-status">
-        <button type="button" id="abortQuizBtn" class="icon-close">✕</button>
-        <div class="bar-bg"><div id="quizBarFill" class="bar-fill"></div></div>
-        <div id="quizCounter" class="count-label">1 / 10</div>
+    <section id="quizScreen" class="screen">
+      <div class="quiz-top-bar">
+        <button type="button" id="quitBtn" class="quit-btn" title="タイトルへ戻る">✕</button>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div id="progressText" class="progress-text">1 / 10</div>
       </div>
 
-      <div id="timerLine" class="timer-line"><div id="timerInner" class="timer-inner"></div></div>
-
-      <div class="problem-stage">
-        <span id="quizTaskLabel" class="problem-instruction">値を求めよう</span>
-        <span id="streakPill" class="streak-pill">🔥 2連続正解</span>
-        <div id="quizExprDisplay" class="problem-expr"></div>
+      <div id="timerTrack" class="timer-track">
+        <div id="timerFill" class="timer-fill"></div>
       </div>
 
-      <div id="optionsGrid" class="options-grid"></div>
+      <div class="question-card">
+        <span id="directionTag" class="direction-tag">a^r の形にしよう</span>
+        <div id="comboBadge" class="combo-badge">2 COMBO!</div>
+        <div id="questionMath" class="question-math"></div>
 
-      <div id="expBox" class="exp-box">
-        <div id="expTitle" class="exp-title"></div>
-        <div id="expBody" class="exp-body"></div>
-        <button type="button" id="proceedBtn" class="proceed-btn">次の問題へ（Enter）</button>
+        <!-- 正誤判定オーバーレイ -->
+        <div id="judgeOverlay" class="judge-overlay">
+          <div id="judgeMark" class="judge-mark">○</div>
+        </div>
+      </div>
+
+      <div id="choicesGrid" class="choices-grid"></div>
+
+      <!-- 解説＆次へパネル -->
+      <div id="feedbackPanel" class="feedback-panel">
+        <div id="feedbackHeader" class="feedback-header"></div>
+        <div id="feedbackText" class="feedback-text"></div>
+        <button type="button" id="nextBtn" class="next-btn">次の問題へ（Enter）</button>
       </div>
     </section>
 
-    <!-- ==========================================================================
+    <!-- ======================================================================
          3. リザルト画面
-         ========================================================================== -->
-    <section id="resultView" class="view">
-      <div class="summary-card">
-        <div id="gradeCircle" class="grade-circle">S</div>
-        <div id="summaryHeading" class="summary-heading">素晴らしい！数値の指数を完全制覇！</div>
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <div class="kpi-lbl">クリア数</div>
-            <div id="kpiScore" class="kpi-val">10 / 10</div>
+         ====================================================================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="rankBadge" class="rank-badge rank-S">S</div>
+        <div id="resultMessage" class="result-message">素晴らしい！指数マスター！</div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">正答率</span>
+            <span id="statAccuracy" class="stat-value">100%</span>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-lbl">正答率</div>
-            <div id="kpiRate" class="kpi-val">100%</div>
+          <div class="stat-item">
+            <span class="stat-label">平均タイム</span>
+            <span id="statAvgTime" class="stat-value">1.8秒</span>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-lbl" id="kpiThirdLbl">最大連続</div>
-            <div id="kpiThirdVal" class="kpi-val">10</div>
+          <div class="stat-item">
+            <span class="stat-label">最大コンボ</span>
+            <span id="statMaxCombo" class="stat-value">10</span>
           </div>
         </div>
       </div>
 
-      <div class="action-stack">
-        <button type="button" id="revengeStartBtn" class="btn-revenge" style="display: none;">
-          🔥 要復習の問題だけやり直す（<span id="revengeNum">0</span>問）
+      <div class="result-actions">
+        <button type="button" id="revengeBtn" class="revenge-btn" style="display: none;">
+          🔥 間違えた問題だけ復習する（<span id="wrongCountSpan">0</span>問）
         </button>
-        <div class="btn-row">
-          <button type="button" id="replayBtn" class="btn-outline">同じ設定でもう1回</button>
-          <button type="button" id="backHomeBtn" class="btn-outline">ホームに戻る</button>
+        <div class="secondary-actions">
+          <button type="button" id="retryBtn" class="sec-btn">もう1回挑戦する</button>
+          <button type="button" id="homeBtn" class="sec-btn">タイトルに戻る</button>
         </div>
       </div>
 
-      <div id="mistakeSection" style="display: none;">
-        <div style="font-size: 0.9rem; font-weight: 900; color: var(--text-sub); margin-bottom: 10px;">
-          📌 復習リスト
-        </div>
-        <div id="mistakeList" class="mistake-list"></div>
+      <div id="reviewContainer" style="display: none;">
+        <div class="review-section-title">📝 間違えた問題のチェック</div>
+        <div id="reviewList" class="review-list"></div>
       </div>
     </section>
   </main>
@@ -955,860 +1093,1017 @@
   <script>
     /**
      * ==========================================================================
-     * 1. 具体的な数値による指数・累乗根データベース（全80問）
+     * 1. 厳選 全100問 固定問題データベース
      * ==========================================================================
+     * 内訳：
+     *  - to_exp   : 分数・累乗根 → a^r の変換（32問）
+     *  - from_exp : a^r → 分数・累乗根 の変換（32問）
+     *  - laws     : 指数法則の計算（積・商・累乗・累乗根演算：36問）
+     * 難易度（level）：
+     *  - basic    : 基礎（ゼロ指数・負の整数指数、単純な累乗根、整数指数の計算：45問）
+     *  - standard : 標準（分母に累乗根がくる形、分数指数の加減乗除：40問）
+     *  - advanced : 応用（指数が分数の累乗、二重根号・累乗根の演算：15問）
      */
-    const NUMBER_QUESTIONS = [
-      // ------------------------------------------------------------------------
-      // [convert] 累乗根・分数 ⇔ 底の累乗 p^r の相互変換（30問）
-      // ------------------------------------------------------------------------
-      { id: 1, cat: 'convert', level: 'basic', task: '2^r の形にしよう', q: '\\sqrt{2}', ans: '2^{1/2}', dist: ['2^2', '2^{-1/2}', '2^{-2}'], tip: '平方根は $\\frac{1}{2}$ 乗なので、$\\sqrt{2} = 2^{1/2}$ です。' },
-      { id: 2, cat: 'convert', level: 'basic', task: '3^r の形にしよう', q: '\\sqrt[3]{3}', ans: '3^{1/3}', dist: ['3^3', '3^{-1/3}', '3^{1/2}'], tip: '3乗根は $\\frac{1}{3}$ 乗なので、$\\sqrt[3]{3} = 3^{1/3}$ です。' },
-      { id: 3, cat: 'convert', level: 'basic', task: '2^r の形にしよう', q: '\\sqrt[3]{4}', ans: '2^{2/3}', dist: ['2^{3/2}', '2^{1/3}', '2^{-2/3}'], tip: '$4 = 2^2$ なので、$\\sqrt[3]{4} = \\sqrt[3]{2^2} = 2^{2/3}$ となります。' },
-      { id: 4, cat: 'convert', level: 'basic', task: '2^r の形にしよう', q: '\\sqrt{8}', ans: '2^{3/2}', dist: ['2^{2/3}', '2^3', '2^{-3/2}'], tip: '$8 = 2^3$ なので、$\\sqrt{8} = \\sqrt{2^3} = 2^{3/2}$ です。' },
-      { id: 5, cat: 'convert', level: 'standard', task: '3^r の形にしよう', q: '\\sqrt[4]{9}', ans: '3^{1/2}', dist: ['3^{2/4}', '3^2', '3^{-1/2}'], tip: '$9 = 3^2$ なので、$\\sqrt[4]{3^2} = 3^{2/4} = 3^{1/2}$（$= \\sqrt{3}$）と約分できます。' },
-      { id: 6, cat: 'convert', level: 'basic', task: '2^r の形にしよう', q: '\\frac{1}{8}', ans: '2^{-3}', dist: ['2^{1/3}', '2^{-1/3}', '2^3'], tip: '$8 = 2^3$ が分母にあるので、負の指数を使って $2^{-3}$ と表します。' },
-      { id: 7, cat: 'convert', level: 'basic', task: '3^r の形にしよう', q: '\\frac{1}{27}', ans: '3^{-3}', dist: ['3^{1/3}', '3^{-1/3}', '3^{-9}'], tip: '$27 = 3^3$ の逆数なので $\\frac{1}{27} = \\frac{1}{3^3} = 3^{-3}$ です。' },
-      { id: 8, cat: 'convert', level: 'basic', task: '5^r の形にしよう', q: '\\frac{1}{25}', ans: '5^{-2}', dist: ['5^{1/2}', '5^{-1/2}', '5^{-5}'], tip: '$25 = 5^2$ の逆数なので $5^{-2}$ です。' },
-      { id: 9, cat: 'convert', level: 'standard', task: '2^r の形にしよう', q: '\\frac{1}{\\sqrt{2}}', ans: '2^{-1/2}', dist: ['2^{1/2}', '2^{-2}', '-2^{1/2}'], tip: '分母に平方根 $\\sqrt{2} = 2^{1/2}$ があるので、逆数にして $2^{-1/2}$ です。' },
-      { id: 10, cat: 'convert', level: 'standard', task: '2^r の形にしよう', q: '\\frac{1}{\\sqrt{8}}', ans: '2^{-3/2}', dist: ['2^{3/2}', '2^{-2/3}', '2^{-3}'], tip: '$\\sqrt{8} = \\sqrt{2^3} = 2^{3/2}$ が分母にあるので、$2^{-3/2}$ になります。' },
-      { id: 11, cat: 'convert', level: 'standard', task: '3^r の形にしよう', q: '\\frac{1}{\\sqrt[3]{9}}', ans: '3^{-2/3}', dist: ['3^{2/3}', '3^{-3/2}', '3^{-2}'], tip: '$\\sqrt[3]{9} = \\sqrt[3]{3^2} = 3^{2/3}$ が分母にあるので、$3^{-2/3}$ です。' },
-      { id: 12, cat: 'convert', level: 'standard', task: '5^r の形にしよう', q: '\\frac{1}{\\sqrt[3]{25}}', ans: '5^{-2/3}', dist: ['5^{2/3}', '5^{-3/2}', '5^{-1/2}'], tip: '$25 = 5^2$ より $\\frac{1}{\\sqrt[3]{5^2}} = 5^{-2/3}$ です。' },
-      { id: 13, cat: 'convert', level: 'basic', task: '累乗根の形に直そう', q: '2^{1/2}', ans: '\\sqrt{2}', dist: ['\\frac{1}{2}', '\\frac{1}{\\sqrt{2}}', '4'], tip: '$2^{1/2}$ は「2乗すると $2$ になる正の数」なので $\\sqrt{2}$ です。' },
-      { id: 14, cat: 'convert', level: 'basic', task: '累乗根の形に直そう', q: '5^{1/3}', ans: '\\sqrt[3]{5}', dist: ['\\frac{1}{5}', '\\frac{1}{\\sqrt[3]{5}}', '125'], tip: '分母が $3$ の分数指数は3乗根を表すので $\\sqrt[3]{5}$ です。' },
-      { id: 15, cat: 'convert', level: 'standard', task: '分数・累乗根に直そう', q: '3^{-1/2}', ans: '\\frac{1}{\\sqrt{3}}', dist: ['\\sqrt{3}', '-\\sqrt{3}', '\\frac{1}{9}'], tip: 'マイナスで分母へ、$\\frac{1}{2}$ 乗で平方根になるので $\\frac{1}{\\sqrt{3}}$ です。' },
-      { id: 16, cat: 'convert', level: 'standard', task: '分数・累乗根に直そう', q: '2^{-1/3}', ans: '\\frac{1}{\\sqrt[3]{2}}', dist: ['\\sqrt[3]{2}', '\\frac{1}{8}', '-\\sqrt[3]{2}'], tip: '$2^{-1/3} = \\frac{1}{2^{1/3}} = \\frac{1}{\\sqrt[3]{2}}$ です。' },
-      { id: 17, cat: 'convert', level: 'basic', task: '累乗根の形に直そう', q: '2^{2/3}', ans: '\\sqrt[3]{4}', dist: ['\\sqrt{8}', '\\frac{1}{\\sqrt[3]{4}}', '\\sqrt[3]{2}'], tip: '$2^{2/3} = \\sqrt[3]{2^2} = \\sqrt[3]{4}$ と中身を計算して表します。' },
-      { id: 18, cat: 'convert', level: 'advanced', task: '累乗根の形に直そう', q: '3^{3/2}', ans: '3\\sqrt{3}', dist: ['\\sqrt[3]{9}', '\\frac{1}{3\\sqrt{3}}', '9'], tip: '$3^{3/2} = \\sqrt{3^3} = \\sqrt{27} = 3\\sqrt{3}$ です（$3^1 \\cdot 3^{1/2}$ と見てもOK）。' },
-      { id: 19, cat: 'convert', level: 'standard', task: '分数・累乗根に直そう', q: '2^{-3/4}', ans: '\\frac{1}{\\sqrt[4]{8}}', dist: ['\\sqrt[4]{8}', '\\frac{1}{\\sqrt[3]{16}}', '\\frac{1}{6}'], tip: '$2^{-3/4} = \\frac{1}{\\sqrt[4]{2^3}} = \\frac{1}{\\sqrt[4]{8}}$ です。' },
-      { id: 20, cat: 'convert', level: 'advanced', task: '2^r の形にしよう', q: '4\\sqrt{2}', ans: '2^{5/2}', dist: ['2^{3/2}', '2^3', '2^{2/5}'], tip: '$4 = 2^2$、$\\sqrt{2} = 2^{1/2}$ なので、$2^2 \\cdot 2^{1/2} = 2^{2 + 1/2} = 2^{5/2}$ です！' },
-      // 追加10問（ID 21〜30）
-      { id: 21, cat: 'convert', level: 'basic', task: '2^r の形にしよう', q: '\\frac{1}{32}', ans: '2^{-5}', dist: ['2^{1/5}', '2^{-1/5}', '2^5'], tip: '$32 = 2^5$ の逆数なので、$\\frac{1}{32} = 2^{-5}$ です。' },
-      { id: 22, cat: 'convert', level: 'basic', task: '3^r の形にしよう', q: '\\sqrt[4]{27}', ans: '3^{3/4}', dist: ['3^{4/3}', '3^{-3/4}', '3^{1/4}'], tip: '$27 = 3^3$ なので、$\\sqrt[4]{27} = \\sqrt[4]{3^3} = 3^{3/4}$ です。' },
-      { id: 23, cat: 'convert', level: 'standard', task: '2^r の形にしよう', q: '\\sqrt[6]{8}', ans: '2^{1/2}', dist: ['2^{3/6}', '2^2', '2^{-1/2}'], tip: '$8 = 2^3$ より $\\sqrt[6]{2^3} = 2^{3/6} = 2^{1/2}$ と指数を約分します。' },
-      { id: 24, cat: 'convert', level: 'standard', task: '2^r の形にしよう', q: '\\frac{1}{\\sqrt[4]{8}}', ans: '2^{-3/4}', dist: ['2^{3/4}', '2^{-4/3}', '2^{-3}'], tip: '$\\sqrt[4]{8} = \\sqrt[4]{2^3} = 2^{3/4}$ が分母にあるので、$2^{-3/4}$ です。' },
-      { id: 25, cat: 'convert', level: 'standard', task: '3^r の形にしよう', q: '\\frac{1}{\\sqrt{27}}', ans: '3^{-3/2}', dist: ['3^{3/2}', '3^{-2/3}', '3^{-3}'], tip: '$27 = 3^3$ より $\\frac{1}{\\sqrt{3^3}} = 3^{-3/2}$ となります。' },
-      { id: 26, cat: 'convert', level: 'advanced', task: '3^r の形にしよう', q: '9\\sqrt[3]{3}', ans: '3^{7/3}', dist: ['3^{2/3}', '3^{5/3}', '3^{4/3}'], tip: '$9 = 3^2$、$\\sqrt[3]{3} = 3^{1/3}$ なので、$3^2 \\cdot 3^{1/3} = 3^{2 + 1/3} = 3^{7/3}$ です。' },
-      { id: 27, cat: 'convert', level: 'advanced', task: '2^r の形にしよう', q: '\\frac{2}{\\sqrt{8}}', ans: '2^{-1/2}', dist: ['2^{1/2}', '2^{-3/2}', '2^{5/2}'], tip: '$\\frac{2^1}{2^{3/2}} = 2^{1 - 3/2} = 2^{-1/2}$ となります。' },
-      { id: 28, cat: 'convert', level: 'advanced', task: '2^r の形にしよう', q: '\\sqrt{2\\sqrt{2}}', ans: '2^{3/4}', dist: ['2^{1/4}', '2^{3/2}', '2^{1/2}'], tip: '内側から整理すると $\\sqrt{2^1 \\cdot 2^{1/2}} = (2^{3/2})^{1/2} = 2^{3/4}$ です！' },
-      { id: 29, cat: 'convert', level: 'standard', task: '累乗根の形に直そう', q: '3^{3/4}', ans: '\\sqrt[4]{27}', dist: ['\\sqrt[3]{81}', '\\frac{1}{\\sqrt[4]{27}}', '\\sqrt[4]{9}'], tip: '$3^{3/4} = \\sqrt[4]{3^3} = \\sqrt[4]{27}$ です。' },
-      { id: 30, cat: 'convert', level: 'advanced', task: '累乗根の形に直そう', q: '2^{5/2}', ans: '4\\sqrt{2}', dist: ['\\sqrt[5]{4}', '\\frac{1}{4\\sqrt{2}}', '2\\sqrt{5}'], tip: '$2^{5/2} = 2^{2 + 1/2} = 2^2 \\cdot 2^{1/2} = 4\\sqrt{2}$ と外に出せます。' },
+    const QUESTION_BANK = [
+      // ========================================================================
+      // [to_exp] 分数・累乗根 → a^r の変換（32問）
+      // ========================================================================
+      // ゼロ指数・負の整数指数（8問）→ basic
+      { id: 1, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '1', answer: 'a^0', distractors: ['a^1', 'a^{-1}', '0'], tip: '$a \\neq 0$ のとき、$0$ 乗はすべて $1$ になります（$a^0 = 1$）。' },
+      { id: 2, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\frac{1}{a}', answer: 'a^{-1}', distractors: ['a^{1/2}', '-a', 'a^0'], tip: '逆数 $\\frac{1}{a}$ は指数にマイナスをつけて $a^{-1}$ と表します。' },
+      { id: 3, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\frac{1}{a^2}', answer: 'a^{-2}', distractors: ['a^{1/2}', 'a^{-1/2}', '-a^2'], tip: '分母にある $a^2$ は負の指数を使って $a^{-2}$ と書きます。' },
+      { id: 4, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\frac{1}{a^3}', answer: 'a^{-3}', distractors: ['a^{1/3}', 'a^{-1/3}', '-a^3'], tip: '分母の $a^3$ は負の整数指数を使って $a^{-3}$ となります。' },
+      { id: 5, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\frac{1}{a^4}', answer: 'a^{-4}', distractors: ['a^{1/4}', 'a^{-1/4}', '-a^4'], tip: '$\\frac{1}{a^4} = a^{-4}$ です。4乗根（$a^{1/4}$）と区別しましょう。' },
+      { id: 6, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\frac{1}{a^5}', answer: 'a^{-5}', distractors: ['a^{1/5}', 'a^{-1/5}', '-a^5'], tip: '分母にある $a^5$ を分子に持ち上げると指数が $-5$ になります。' },
+      { id: 7, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{a^{-2}}', answer: 'a^2', distractors: ['a^{-2}', 'a^{1/2}', '-a^2'], tip: '分母のマイナス指数は逆数の逆数なので、符号が反転して $a^2$ になります。' },
+      { id: 8, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{a^{-3}}', answer: 'a^3', distractors: ['a^{-3}', 'a^{1/3}', '-a^3'], tip: '$\\frac{1}{a^{-3}} = a^{-(-3)} = a^3$ です。' },
 
-      // ------------------------------------------------------------------------
-      // [evaluate] 数値の値を求める・簡単化（30問）
-      // ------------------------------------------------------------------------
-      { id: 31, cat: 'evaluate', level: 'basic', task: '値を求めよう', q: '5^0', ans: '1', dist: ['0', '5', '\\frac{1}{5}'], tip: '$0$ 以外の数の $0$ 乗は常に $1$ です（$5^0 = 1$）。' },
-      { id: 32, cat: 'evaluate', level: 'basic', task: '値を求めよう', q: '2^{-3}', ans: '\\frac{1}{8}', dist: ['-8', '-6', '\\frac{1}{6}'], tip: '$2^{-3} = \\frac{1}{2^3} = \\frac{1}{8}$ です。マイナスがつくわけではありません！' },
-      { id: 33, cat: 'evaluate', level: 'basic', task: '値を求めよう', q: '3^{-2}', ans: '\\frac{1}{9}', dist: ['-9', '-6', '\\frac{1}{6}'], tip: '$3^{-2} = \\frac{1}{3^2} = \\frac{1}{9}$ です。' },
-      { id: 34, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '\\left(\\frac{1}{2}\\right)^{-3}', ans: '8', dist: ['\\frac{1}{8}', '-8', '-6'], tip: '分数のマイナス指数は逆数になるので、$\\left(\\frac{1}{2}\\right)^{-3} = 2^3 = 8$ です。' },
-      { id: 35, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '\\left(\\frac{2}{3}\\right)^{-2}', ans: '\\frac{9}{4}', dist: ['\\frac{4}{9}', '-\\frac{9}{4}', '-\\frac{4}{9}'], tip: '逆数にして2乗するので、$\\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}$ です。' },
-      { id: 36, cat: 'evaluate', level: 'basic', task: '値を求めよう', q: '4^{1/2}', ans: '2', dist: ['16', '\\frac{1}{2}', '8'], tip: '$4^{1/2} = \\sqrt{4} = 2$ です（または $(2^2)^{1/2} = 2^1 = 2$）。' },
-      { id: 37, cat: 'evaluate', level: 'basic', task: '値を求めよう', q: '8^{1/3}', ans: '2', dist: ['\\frac{8}{3}', '\\frac{1}{2}', '4'], tip: '$8 = 2^3$ なので、$(2^3)^{1/3} = 2^1 = 2$ です。' },
-      { id: 38, cat: 'evaluate', level: 'basic', task: '値を求めよう', q: '27^{1/3}', ans: '3', dist: ['9', '\\frac{1}{3}', '81'], tip: '$27 = 3^3$ なので、$(3^3)^{1/3} = 3$ です。' },
-      { id: 39, cat: 'evaluate', level: 'basic', task: '値を求めよう', q: '16^{1/4}', ans: '2', dist: ['4', '\\frac{1}{2}', '8'], tip: '$16 = 2^4$ なので、$(2^4)^{1/4} = 2$ です。' },
-      { id: 40, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '8^{2/3}', ans: '4', dist: ['16', '\\frac{16}{3}', '2'], tip: '$8 = 2^3$ より $(2^3)^{2/3} = 2^{3 \\times \\frac{2}{3}} = 2^2 = 4$ と底を素因数分解すると一瞬です！' },
-      { id: 41, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '9^{3/2}', ans: '27', dist: ['\\frac{27}{2}', '18', '81'], tip: '$9 = 3^2$ より $(3^2)^{3/2} = 3^3 = 27$ です。' },
-      { id: 42, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '16^{3/4}', ans: '8', dist: ['12', '6', '64'], tip: '$16 = 2^4$ より $(2^4)^{3/4} = 2^3 = 8$ です。' },
-      { id: 43, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '27^{2/3}', ans: '9', dist: ['18', '6', '81'], tip: '$27 = 3^3$ より $(3^3)^{2/3} = 3^2 = 9$ です。' },
-      { id: 44, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '32^{3/5}', ans: '8', dist: ['6', '16', '64'], tip: '$32 = 2^5$ より $(2^5)^{3/5} = 2^3 = 8$ です。' },
-      { id: 45, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '4^{-1/2}', ans: '\\frac{1}{2}', dist: ['-2', '2', '-\\frac{1}{2}'], tip: '$4 = 2^2$ より $(2^2)^{-1/2} = 2^{-1} = \\frac{1}{2}$ です。' },
-      { id: 46, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '8^{-2/3}', ans: '\\frac{1}{4}', dist: ['-4', '4', '\\frac{1}{16}'], tip: '$8 = 2^3$ より $(2^3)^{-2/3} = 2^{-2} = \\frac{1}{4}$ です。' },
-      { id: 47, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '16^{-3/4}', ans: '\\frac{1}{8}', dist: ['-8', '8', '\\frac{1}{12}'], tip: '$16 = 2^4$ より $(2^4)^{-3/4} = 2^{-3} = \\frac{1}{8}$ です。' },
-      { id: 48, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '25^{-3/2}', ans: '\\frac{1}{125}', dist: ['-125', '125', '\\frac{1}{75}'], tip: '$25 = 5^2$ より $(5^2)^{-3/2} = 5^{-3} = \\frac{1}{125}$ です。' },
-      { id: 49, cat: 'evaluate', level: 'advanced', task: '値を求めよう', q: '\\left(\\frac{1}{4}\\right)^{-3/2}', ans: '8', dist: ['\\frac{1}{8}', '-8', '6'], tip: '$\\frac{1}{4} = 2^{-2}$ より $(2^{-2})^{-3/2} = 2^3 = 8$ です！' },
-      { id: 50, cat: 'evaluate', level: 'advanced', task: '値を求めよう', q: '\\left(\\frac{8}{27}\\right)^{-2/3}', ans: '\\frac{9}{4}', dist: ['\\frac{4}{9}', '-\\frac{9}{4}', '\\frac{3}{2}'], tip: '$\\frac{8}{27} = \\left(\\frac{2}{3}\\right)^3$ なので、指数の $-\\frac{2}{3}$ と掛けて $\\left(\\frac{2}{3}\\right)^{-2} = \\frac{9}{4}$ です。' },
-      // 追加10問（ID 51〜60）
-      { id: 51, cat: 'evaluate', level: 'basic', task: '値を求めよう', q: '32^{1/5}', ans: '2', dist: ['\\frac{32}{5}', '\\frac{1}{2}', '4'], tip: '$32 = 2^5$ なので、$(2^5)^{1/5} = 2^1 = 2$ です。' },
-      { id: 52, cat: 'evaluate', level: 'basic', task: '値を求めよう', q: '81^{1/4}', ans: '3', dist: ['9', '\\frac{81}{4}', '27'], tip: '$81 = 3^4$ なので、$(3^4)^{1/4} = 3^1 = 3$ です。' },
-      { id: 53, cat: 'evaluate', level: 'basic', task: '値を求めよう', q: '10^{-2}', ans: '\\frac{1}{100}', dist: ['-100', '-20', '0.1'], tip: '$10^{-2} = \\frac{1}{10^2} = \\frac{1}{100}$ です。' },
-      { id: 54, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '81^{3/4}', ans: '27', dist: ['9', '243', '12'], tip: '$81 = 3^4$ より $(3^4)^{3/4} = 3^3 = 27$ です。' },
-      { id: 55, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '32^{2/5}', ans: '4', dist: ['8', '16', '\\frac{64}{5}'], tip: '$32 = 2^5$ より $(2^5)^{2/5} = 2^2 = 4$ です。' },
-      { id: 56, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '27^{-2/3}', ans: '\\frac{1}{9}', dist: ['-9', '9', '\\frac{1}{18}'], tip: '$27 = 3^3$ より $(3^3)^{-2/3} = 3^{-2} = \\frac{1}{9}$ です。' },
-      { id: 57, cat: 'evaluate', level: 'standard', task: '値を求めよう', q: '32^{-4/5}', ans: '\\frac{1}{16}', dist: ['-16', '16', '\\frac{1}{8}'], tip: '$32 = 2^5$ より $(2^5)^{-4/5} = 2^{-4} = \\frac{1}{16}$ です。' },
-      { id: 58, cat: 'evaluate', level: 'advanced', task: '値を求めよう', q: '100^{-3/2}', ans: '\\frac{1}{1000}', dist: ['-1000', '1000', '\\frac{1}{300}'], tip: '$100 = 10^2$ より $(10^2)^{-3/2} = 10^{-3} = \\frac{1}{1000}$ です。' },
-      { id: 59, cat: 'evaluate', level: 'advanced', task: '値を求めよう', q: '\\left(\\frac{16}{81}\\right)^{-3/4}', ans: '\\frac{27}{8}', dist: ['\\frac{8}{27}', '-\\frac{27}{8}', '\\frac{9}{4}'], tip: '$\\frac{16}{81} = \\left(\\frac{2}{3}\\right)^4$ なので、$\\left(\\frac{2}{3}\\right)^{-3} = \\frac{27}{8}$ です。' },
-      { id: 60, cat: 'evaluate', level: 'advanced', task: '値を求めよう', q: '(0.04)^{-1/2}', ans: '5', dist: ['0.2', '\\frac{1}{5}', '25'], tip: '$0.04 = \\frac{4}{100} = \\frac{1}{25} = 5^{-2}$ なので、$(5^{-2})^{-1/2} = 5^1 = 5$ です！' },
+      // 正の分数指数：平方根〜5乗根（12問）→ basic
+      { id: 9, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt{a}', answer: 'a^{1/2}', distractors: ['a^2', 'a^{-1/2}', '2a'], tip: '平方根（2乗根）は $\\frac{1}{2}$ 乗になります。左上の「2」が省略されています。' },
+      { id: 10, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt[3]{a}', answer: 'a^{1/3}', distractors: ['a^3', 'a^{-1/3}', '3a'], tip: '3乗根は「3乗すると $a$ になる数」なので $a^{1/3}$ です。' },
+      { id: 11, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt[4]{a}', answer: 'a^{1/4}', distractors: ['a^4', 'a^{-1/4}', '4a'], tip: '4乗根は $\\frac{1}{4}$ 乗です（$\\sqrt[n]{a} = a^{1/n}$）。' },
+      { id: 12, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt[5]{a}', answer: 'a^{1/5}', distractors: ['a^5', 'a^{-1/5}', '5a'], tip: '5乗根なので指数は $\\frac{1}{5}$ になります。' },
+      { id: 13, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt{a^3}', answer: 'a^{3/2}', distractors: ['a^{2/3}', 'a^{-3/2}', 'a^6'], tip: '平方根の「2」が分母、中身の「3」が分子にくるので $a^{3/2}$ です。' },
+      { id: 14, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt{a^5}', answer: 'a^{5/2}', distractors: ['a^{2/5}', 'a^{-5/2}', 'a^{10}'], tip: '平方根なので分母は $2$、中身が $a^5$ なので分子は $5$ → $a^{5/2}$ です。' },
+      { id: 15, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt[3]{a^2}', answer: 'a^{2/3}', distractors: ['a^{3/2}', 'a^{-2/3}', 'a^6'], tip: '「何乗根か（3）」が分母、「中身の何乗か（2）」が分子になります。' },
+      { id: 16, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt[3]{a^4}', answer: 'a^{4/3}', distractors: ['a^{3/4}', 'a^{-4/3}', 'a^{12}'], tip: '3乗根なので分母が $3$、中身が $a^4$ なので分子が $4$ です。' },
+      { id: 17, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt[4]{a^3}', answer: 'a^{3/4}', distractors: ['a^{4/3}', 'a^{-3/4}', 'a^{12}'], tip: '4乗根なので分母が $4$、中身が3乗なので分子が $3$ → $a^{3/4}$ です。' },
+      { id: 18, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt[5]{a^2}', answer: 'a^{2/5}', distractors: ['a^{5/2}', 'a^{-2/5}', 'a^{10}'], tip: '5乗根が分母、$a$ の2乗が分子にきます。分子・分母の逆転に注意！' },
+      { id: 19, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt[5]{a^3}', answer: 'a^{3/5}', distractors: ['a^{5/3}', 'a^{-3/5}', 'a^{15}'], tip: '$\\sqrt[5]{a^3} = a^{3/5}$ です。根号の次数が常に分母になります。' },
+      { id: 20, category: 'to_exp', level: 'basic', tag: 'a^r の形にしよう', prompt: '\\sqrt[5]{a^4}', answer: 'a^{4/5}', distractors: ['a^{5/4}', 'a^{-4/5}', 'a^{20}'], tip: '5乗根なので分母が $5$、中身が $a^4$ なので分子が $4$ → $a^{4/5}$ です。' },
 
-      // ------------------------------------------------------------------------
-      // [calc] 数値の指数法則・累乗根の計算（20問）
-      // ------------------------------------------------------------------------
-      { id: 61, cat: 'calc', level: 'basic', task: '計算しよう', q: '2^{1/2} \\cdot 2^{3/2}', ans: '4', dist: ['2', '2^{3/4}', '8'], tip: '底が同じ積は指数の足し算：$2^{\\frac{1}{2} + \\frac{3}{2}} = 2^2 = 4$ です。' },
-      { id: 62, cat: 'calc', level: 'basic', task: '計算しよう', q: '3^{1/4} \\cdot 3^{3/4}', ans: '3', dist: ['9', '3^{3/16}', '1'], tip: '$3^{\\frac{1}{4} + \\frac{3}{4}} = 3^1 = 3$ です。' },
-      { id: 63, cat: 'calc', level: 'standard', task: '計算しよう', q: '5^{2/3} \\cdot 5^{-5/3}', ans: '\\frac{1}{5}', dist: ['5', '-5', '\\frac{1}{25}'], tip: '$5^{\\frac{2}{3} - \\frac{5}{3}} = 5^{-1} = \\frac{1}{5}$ です。' },
-      { id: 64, cat: 'calc', level: 'basic', task: '計算しよう', q: '\\frac{2^{5/3}}{2^{2/3}}', ans: '2', dist: ['4', '2^{5/2}', '1'], tip: '割り算は指数の引き算：$2^{\\frac{5}{3} - \\frac{2}{3}} = 2^1 = 2$ です。' },
-      { id: 65, cat: 'calc', level: 'standard', task: '計算しよう', q: '\\frac{3^{1/2}}{3^{5/2}}', ans: '\\frac{1}{9}', dist: ['9', '\\frac{1}{3}', '-9'], tip: '$3^{\\frac{1}{2} - \\frac{5}{2}} = 3^{-2} = \\frac{1}{9}$ です。' },
-      { id: 66, cat: 'calc', level: 'standard', task: '計算しよう', q: '(2^{3/2})^4', ans: '64', dist: ['16', '32', '8'], tip: '$2^{\\frac{3}{2} \\times 4} = 2^6 = 64$ です。' },
-      { id: 67, cat: 'calc', level: 'standard', task: '計算しよう', q: '(9^{3/4})^2', ans: '27', dist: ['9', '81', '18'], tip: '$9^{\\frac{3}{4} \\times 2} = 9^{3/2} = (3^2)^{3/2} = 3^3 = 27$ です。' },
-      { id: 68, cat: 'calc', level: 'basic', task: '計算しよう', q: '\\sqrt[3]{2} \\cdot \\sqrt[3]{4}', ans: '2', dist: ['\\sqrt[3]{6}', '8', '4'], tip: '$\\sqrt[3]{2 \\times 4} = \\sqrt[3]{8} = 2$（指数なら $2^{1/3} \\cdot 2^{2/3} = 2^1 = 2$）です。' },
-      { id: 69, cat: 'calc', level: 'basic', task: '計算しよう', q: '\\sqrt[3]{3} \\cdot \\sqrt[3]{9}', ans: '3', dist: ['9', '\\sqrt[3]{12}', '27'], tip: '$\\sqrt[3]{3 \\times 9} = \\sqrt[3]{27} = 3$ です。' },
-      { id: 70, cat: 'calc', level: 'basic', task: '計算しよう', q: '\\frac{\\sqrt[3]{16}}{\\sqrt[3]{2}}', ans: '2', dist: ['8', '\\sqrt[3]{14}', '4'], tip: '$\\sqrt[3]{\\frac{16}{2}} = \\sqrt[3]{8} = 2$ です。' },
-      { id: 71, cat: 'calc', level: 'basic', task: '計算しよう', q: '\\frac{\\sqrt[4]{48}}{\\sqrt[4]{3}}', ans: '2', dist: ['16', '4', '8'], tip: '$\\sqrt[4]{\\frac{48}{3}} = \\sqrt[4]{16} = 2$ です。' },
-      { id: 72, cat: 'calc', level: 'standard', task: '計算しよう', q: '(\\sqrt[3]{5})^6', ans: '25', dist: ['5', '125', '10'], tip: '$(5^{1/3})^6 = 5^2 = 25$ です。' },
-      { id: 73, cat: 'calc', level: 'advanced', task: '計算しよう', q: '\\sqrt{\\sqrt[3]{64}}', ans: '2', dist: ['4', '8', '16'], tip: '$64 = 2^6$ なので、$(2^6)^{\\frac{1}{3} \\times \\frac{1}{2}} = (2^6)^{1/6} = 2$ です！' },
-      { id: 74, cat: 'calc', level: 'standard', task: '計算しよう', q: '4^{1/3} \\cdot 2^{1/3}', ans: '2', dist: ['8', '4', '2^{2/3}'], tip: '底を $2$ にそろえると $2^{2/3} \\cdot 2^{1/3} = 2^1 = 2$ です（$(4 \\times 2)^{1/3} = 8^{1/3} = 2$ でもOK）。' },
-      { id: 75, cat: 'calc', level: 'advanced', task: '計算しよう', q: '9^{3/4} \\cdot 3^{-1/2}', ans: '3', dist: ['9', '1', '\\frac{1}{3}'], tip: '$9^{3/4} = (3^2)^{3/4} = 3^{3/2}$ なので、$3^{3/2} \\cdot 3^{-1/2} = 3^1 = 3$ です。' },
-      { id: 76, cat: 'calc', level: 'standard', task: '計算しよう', q: '8^{1/2} \\div 2^{1/2}', ans: '2', dist: ['4', '\\sqrt{2}', '1'], tip: '$8^{1/2} = (2^3)^{1/2} = 2^{3/2}$ より、$2^{3/2 - 1/2} = 2^1 = 2$ です。' },
-      { id: 77, cat: 'calc', level: 'advanced', task: '計算しよう', q: '\\sqrt[3]{2} \\cdot \\sqrt[6]{16}', ans: '2', dist: ['4', '\\sqrt[6]{32}', '2^{1/2}'], tip: '$\\sqrt[3]{2} = 2^{1/3}$、$\\sqrt[6]{16} = (2^4)^{1/6} = 2^{2/3}$ なので、$2^{1/3} \\cdot 2^{2/3} = 2^1 = 2$ です！' },
-      { id: 78, cat: 'calc', level: 'advanced', task: '計算しよう', q: '27^{1/2} \\cdot 3^{-3/2}', ans: '1', dist: ['3', '9', '\\frac{1}{3}'], tip: '$27^{1/2} = (3^3)^{1/2} = 3^{3/2}$ なので、$3^{3/2} \\cdot 3^{-3/2} = 3^0 = 1$ です！' },
-      { id: 79, cat: 'calc', level: 'advanced', task: '計算しよう', q: '16^{3/8} \\cdot 2^{1/2}', ans: '4', dist: ['2', '8', '16'], tip: '$16^{3/8} = (2^4)^{3/8} = 2^{3/2}$ なので、$2^{3/2} \\cdot 2^{1/2} = 2^2 = 4$ です。' },
-      { id: 80, cat: 'calc', level: 'standard', task: '計算しよう', q: '\\sqrt{2 \\sqrt{4}}', ans: '2', dist: ['4', '\\sqrt{2}', '2\\sqrt{2}'], tip: '内側の $\\sqrt{4} = 2$ なので、$\\sqrt{2 \\times 2} = \\sqrt{4} = 2$ です。' }
+      // 負の分数指数：分母の平方根〜5乗根（12問）→ standard
+      { id: 21, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt{a}}', answer: 'a^{-1/2}', distractors: ['a^{1/2}', 'a^{-2}', '-a^{1/2}'], tip: '分母にあるので「マイナス」、平方根なので「$\\frac{1}{2}$ 乗」。合わせて $a^{-1/2}$ です！' },
+      { id: 22, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt[3]{a}}', answer: 'a^{-1/3}', distractors: ['a^{1/3}', 'a^{-3}', '-a^{1/3}'], tip: '分母の3乗根 $\\frac{1}{a^{1/3}}$ は、指数にマイナスをつけて $a^{-1/3}$ です。' },
+      { id: 23, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt[4]{a}}', answer: 'a^{-1/4}', distractors: ['a^{1/4}', 'a^{-4}', '-a^{1/4}'], tip: '$\\frac{1}{a^{1/4}} = a^{-1/4}$ です。マイナスと分数指数の組み合わせに慣れましょう。' },
+      { id: 24, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt[5]{a}}', answer: 'a^{-1/5}', distractors: ['a^{1/5}', 'a^{-5}', '-a^{1/5}'], tip: '分母にあるのでマイナス、5乗根なので $\\frac{1}{5}$ → $a^{-1/5}$ です。' },
+      { id: 25, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt{a^3}}', answer: 'a^{-3/2}', distractors: ['a^{3/2}', 'a^{-2/3}', 'a^{2/3}'], tip: '分母が $\\sqrt{a^3} = a^{3/2}$ なので、逆数にして $a^{-3/2}$ になります。' },
+      { id: 26, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt{a^5}}', answer: 'a^{-5/2}', distractors: ['a^{5/2}', 'a^{-2/5}', 'a^{2/5}'], tip: '分母が $a^{5/2}$ なので、指数にマイナスをつけて $a^{-5/2}$ です。' },
+      { id: 27, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt[3]{a^2}}', answer: 'a^{-2/3}', distractors: ['a^{2/3}', 'a^{-3/2}', 'a^{3/2}'], tip: '分母にあるのでマイナス、3乗根で分母が $3$、$a^2$ で分子が $2$ です！' },
+      { id: 28, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt[3]{a^4}}', answer: 'a^{-4/3}', distractors: ['a^{4/3}', 'a^{-3/4}', 'a^{3/4}'], tip: '分母が $\\sqrt[3]{a^4} = a^{4/3}$ なので、逆数にして $a^{-4/3}$ となります。' },
+      { id: 29, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt[4]{a^3}}', answer: 'a^{-3/4}', distractors: ['a^{3/4}', 'a^{-4/3}', 'a^{4/3}'], tip: '分母が $a^{3/4}$ なので、逆数にしてマイナスをつけた $a^{-3/4}$ が正解です。' },
+      { id: 30, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt[5]{a^2}}', answer: 'a^{-2/5}', distractors: ['a^{2/5}', 'a^{-5/2}', 'a^{5/2}'], tip: '分母にあるのでマイナス、5乗根で分母が $5$、2乗で分子が $2$ です。' },
+      { id: 31, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt[5]{a^3}}', answer: 'a^{-3/5}', distractors: ['a^{3/5}', 'a^{-5/3}', 'a^{5/3}'], tip: '$\\frac{1}{\\sqrt[5]{a^3}} = \\frac{1}{a^{3/5}} = a^{-3/5}$ です。' },
+      { id: 32, category: 'to_exp', level: 'standard', tag: 'a^r の形にしよう', prompt: '\\frac{1}{\\sqrt[5]{a^4}}', answer: 'a^{-4/5}', distractors: ['a^{4/5}', 'a^{-5/4}', 'a^{5/4}'], tip: 'マイナス符号・分子 $4$・分母 $5$ の3要素を正確に読み取りましょう。' },
+
+      // ========================================================================
+      // [from_exp] a^r → 分数・累乗根 の変換（32問）
+      // ========================================================================
+      // ゼロ指数・負の整数指数（8問）→ basic
+      { id: 33, category: 'from_exp', level: 'basic', tag: '数の形に直そう', prompt: 'a^0', answer: '1', distractors: ['0', 'a', '\\frac{1}{a}'], tip: '$0$ ではなく $1$ になるのがポイントです（$a^0 = 1$）。' },
+      { id: 34, category: 'from_exp', level: 'basic', tag: '分数の形に戻そう', prompt: 'a^{-1}', answer: '\\frac{1}{a}', distractors: ['-a', '\\sqrt{a}', '\\frac{1}{a^2}'], tip: 'マイナスの指数は「逆数（分母にいく）」を表します。' },
+      { id: 35, category: 'from_exp', level: 'basic', tag: '分数の形に戻そう', prompt: 'a^{-2}', answer: '\\frac{1}{a^2}', distractors: ['\\sqrt{a}', '\\frac{1}{\\sqrt{a}}', '-a^2'], tip: '$a^{-2} = \\frac{1}{a^2}$ です。平方根（$a^{1/2}$）と混同しないように注意！' },
+      { id: 36, category: 'from_exp', level: 'basic', tag: '分数の形に戻そう', prompt: 'a^{-3}', answer: '\\frac{1}{a^3}', distractors: ['\\sqrt[3]{a}', '\\frac{1}{\\sqrt[3]{a}}', '-a^3'], tip: '指数が $-3$ なので、$a^3$ の逆数 $\\frac{1}{a^3}$ になります。' },
+      { id: 37, category: 'from_exp', level: 'basic', tag: '分数の形に戻そう', prompt: 'a^{-4}', answer: '\\frac{1}{a^4}', distractors: ['\\sqrt[4]{a}', '\\frac{1}{\\sqrt[4]{a}}', '-a^4'], tip: 'マイナスの整数指数は分母に累乗を置くだけです（$\\frac{1}{a^4}$）。' },
+      { id: 38, category: 'from_exp', level: 'basic', tag: '分数の形に戻そう', prompt: 'a^{-5}', answer: '\\frac{1}{a^5}', distractors: ['\\sqrt[5]{a}', '\\frac{1}{\\sqrt[5]{a}}', '-a^5'], tip: '$a^{-n} = \\frac{1}{a^n}$ の定義どおり $\\frac{1}{a^5}$ です。' },
+      { id: 39, category: 'from_exp', level: 'basic', tag: '分数の形に戻そう', prompt: 'a^{-6}', answer: '\\frac{1}{a^6}', distractors: ['\\sqrt[6]{a}', '\\frac{1}{\\sqrt[6]{a}}', '-a^6'], tip: '$a^{-6}$ は $-a^6$ ではなく逆数の $\\frac{1}{a^6}$ です。' },
+      { id: 40, category: 'from_exp', level: 'basic', tag: '分数の形に戻そう', prompt: 'a^{-7}', answer: '\\frac{1}{a^7}', distractors: ['\\sqrt[7]{a}', '\\frac{1}{\\sqrt[7]{a}}', '-a^7'], tip: 'マイナス符号は分母に配置することを意味します（$\\frac{1}{a^7}$）。' },
+
+      // 正の分数指数 → 累乗根（12問）→ basic
+      { id: 41, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{1/2}', answer: '\\sqrt{a}', distractors: ['\\frac{1}{a^2}', 'a^2', '\\frac{1}{\\sqrt{a}}'], tip: '指数が $\\frac{1}{2}$ のときは平方根 $\\sqrt{a}$ になります（2は書きません）。' },
+      { id: 42, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{1/3}', answer: '\\sqrt[3]{a}', distractors: ['\\frac{1}{a^3}', 'a^3', '\\frac{1}{\\sqrt[3]{a}}'], tip: '分母が $3$ の分数指数なので、3乗根 $\\sqrt[3]{a}$ に戻ります。' },
+      { id: 43, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{1/4}', answer: '\\sqrt[4]{a}', distractors: ['\\frac{1}{a^4}', 'a^4', '\\frac{1}{\\sqrt[4]{a}}'], tip: '指数が $\\frac{1}{4}$ なので、4乗根 $\\sqrt[4]{a}$ です。' },
+      { id: 44, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{1/5}', answer: '\\sqrt[5]{a}', distractors: ['\\frac{1}{a^5}', 'a^5', '\\frac{1}{\\sqrt[5]{a}}'], tip: '分母の $5$ が根号の左上にきて $\\sqrt[5]{a}$ となります。' },
+      { id: 45, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{3/2}', answer: '\\sqrt{a^3}', distractors: ['\\sqrt[3]{a^2}', '\\frac{1}{\\sqrt{a^3}}', 'a^6'], tip: '分母が $2$（平方根）、分子が $3$（$a^3$）なので $\\sqrt{a^3}$ になります。' },
+      { id: 46, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{5/2}', answer: '\\sqrt{a^5}', distractors: ['\\sqrt[5]{a^2}', '\\frac{1}{\\sqrt{a^5}}', 'a^{10}'], tip: '分母の $2$ が平方根、分子の $5$ が $a^5$ に対応します。' },
+      { id: 47, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{2/3}', answer: '\\sqrt[3]{a^2}', distractors: ['\\sqrt{a^3}', '\\frac{1}{\\sqrt[3]{a^2}}', 'a^6'], tip: '分母の $3$ が3乗根、分子の $2$ が $a^2$ に対応します。' },
+      { id: 48, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{4/3}', answer: '\\sqrt[3]{a^4}', distractors: ['\\sqrt[4]{a^3}', '\\frac{1}{\\sqrt[3]{a^4}}', 'a^{12}'], tip: '分母が $3$（3乗根）、分子が $4$（$a^4$）なので $\\sqrt[3]{a^4}$ です。' },
+      { id: 49, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{3/4}', answer: '\\sqrt[4]{a^3}', distractors: ['\\sqrt[3]{a^4}', '\\frac{1}{\\sqrt[4]{a^3}}', 'a^{12}'], tip: '分母が $4$（4乗根）、分子が $3$（$a^3$）なので $\\sqrt[4]{a^3}$ です。' },
+      { id: 50, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{2/5}', answer: '\\sqrt[5]{a^2}', distractors: ['\\sqrt{a^5}', '\\frac{1}{\\sqrt[5]{a^2}}', 'a^{10}'], tip: '分母の $5$ が5乗根、分子の $2$ が $a^2$ になります。' },
+      { id: 51, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{3/5}', answer: '\\sqrt[5]{a^3}', distractors: ['\\sqrt[3]{a^5}', '\\frac{1}{\\sqrt[5]{a^3}}', 'a^{15}'], tip: '分母が $5$（5乗根）、分子が $3$（$a^3$）なので $\\sqrt[5]{a^3}$ です。' },
+      { id: 52, category: 'from_exp', level: 'basic', tag: '累乗根の形に戻そう', prompt: 'a^{4/5}', answer: '\\sqrt[5]{a^4}', distractors: ['\\sqrt[4]{a^5}', '\\frac{1}{\\sqrt[5]{a^4}}', 'a^{20}'], tip: '分母の $5$ が5乗根、分子の $4$ が $a^4$ になります。' },
+
+      // 負の分数指数 → 分数・累乗根（12問）→ standard
+      { id: 53, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-1/2}', answer: '\\frac{1}{\\sqrt{a}}', distractors: ['\\sqrt{a}', '\\frac{1}{a^2}', '-\\sqrt{a}'], tip: 'マイナス符号で「分母へ」、$\\frac{1}{2}$ で「平方根」なので $\\frac{1}{\\sqrt{a}}$ です。' },
+      { id: 54, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-1/3}', answer: '\\frac{1}{\\sqrt[3]{a}}', distractors: ['\\sqrt[3]{a}', '\\frac{1}{a^3}', '-\\sqrt[3]{a}'], tip: 'マイナスがあるので逆数、分母が $3$ なので3乗根 → $\\frac{1}{\\sqrt[3]{a}}$ です。' },
+      { id: 55, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-1/4}', answer: '\\frac{1}{\\sqrt[4]{a}}', distractors: ['\\sqrt[4]{a}', '\\frac{1}{a^4}', '-\\sqrt[4]{a}'], tip: 'マイナス指数なので分母に $\\sqrt[4]{a}$ がきます。' },
+      { id: 56, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-1/5}', answer: '\\frac{1}{\\sqrt[5]{a}}', distractors: ['\\sqrt[5]{a}', '\\frac{1}{a^5}', '-\\sqrt[5]{a}'], tip: '$a^{-1/5} = \\frac{1}{a^{1/5}} = \\frac{1}{\\sqrt[5]{a}}$ と2段階で考えると確実です。' },
+      { id: 57, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-3/2}', answer: '\\frac{1}{\\sqrt{a^3}}', distractors: ['\\sqrt{a^3}', '\\frac{1}{\\sqrt[3]{a^2}}', '\\sqrt[3]{a^2}'], tip: 'マイナスで分母へ、分母の $2$ が平方根、分子の $3$ が $a^3$ です。' },
+      { id: 58, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-5/2}', answer: '\\frac{1}{\\sqrt{a^5}}', distractors: ['\\sqrt{a^5}', '\\frac{1}{\\sqrt[5]{a^2}}', '\\sqrt[5]{a^2}'], tip: 'マイナスで分母へ、分母の $2$（平方根）と分子の $5$（$a^5$）を組み合わせます。' },
+      { id: 59, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-2/3}', answer: '\\frac{1}{\\sqrt[3]{a^2}}', distractors: ['\\sqrt[3]{a^2}', '\\frac{1}{\\sqrt{a^3}}', '\\sqrt{a^3}'], tip: '定期試験で頻出の形です。マイナス→分母、3→3乗根、2→2乗！' },
+      { id: 60, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-4/3}', answer: '\\frac{1}{\\sqrt[3]{a^4}}', distractors: ['\\sqrt[3]{a^4}', '\\frac{1}{\\sqrt[4]{a^3}}', '\\sqrt[4]{a^3}'], tip: '仮分数でもルールは同じ！分母の $3$ が3乗根、分子の $4$ が $a^4$ です。' },
+      { id: 61, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-3/4}', answer: '\\frac{1}{\\sqrt[4]{a^3}}', distractors: ['\\sqrt[4]{a^3}', '\\frac{1}{\\sqrt[3]{a^4}}', '\\sqrt[3]{a^4}'], tip: 'マイナス符号・4乗根・3乗の3つを落ち着いて確認しましょう。' },
+      { id: 62, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-2/5}', answer: '\\frac{1}{\\sqrt[5]{a^2}}', distractors: ['\\sqrt[5]{a^2}', '\\frac{1}{\\sqrt{a^5}}', '\\sqrt{a^5}'], tip: 'マイナスで逆数になり、分母が $\\sqrt[5]{a^2}$ となります。' },
+      { id: 63, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-3/5}', answer: '\\frac{1}{\\sqrt[5]{a^3}}', distractors: ['\\sqrt[5]{a^3}', '\\frac{1}{\\sqrt[3]{a^5}}', '\\sqrt[3]{a^5}'], tip: '分母が $5$（5乗根）、分子が $3$（$a^3$）、マイナスで分母に配置します。' },
+      { id: 64, category: 'from_exp', level: 'standard', tag: '分数・累乗根に戻そう', prompt: 'a^{-4/5}', answer: '\\frac{1}{\\sqrt[5]{a^4}}', distractors: ['\\sqrt[5]{a^4}', '\\frac{1}{\\sqrt[4]{a^5}}', '\\sqrt[4]{a^5}'], tip: '$a^{-4/5} = \\frac{1}{a^{4/5}} = \\frac{1}{\\sqrt[5]{a^4}}$ です。' },
+
+      // ========================================================================
+      // [laws] 指数法則の計算問題（積・商・累乗・累乗根の演算：36問）
+      // ========================================================================
+      // --- 積の法則 a^p * a^q = a^(p+q)（11問） ---
+      { id: 65, category: 'laws', level: 'basic', tag: '指数法則で計算しよう', prompt: 'a^3 \\cdot a^{-5}', answer: 'a^{-2}', distractors: ['a^{-15}', 'a^2', 'a^8'], tip: '掛け算は指数の足し算です：$3 + (-5) = -2$ なので $a^{-2}$ です。' },
+      { id: 66, category: 'laws', level: 'basic', tag: '指数法則で計算しよう', prompt: 'a^{-4} \\cdot a^4', answer: '1', distractors: ['0', 'a^{-16}', 'a'], tip: '指数の和は $-4 + 4 = 0$。$a^0 = 1$ になります！' },
+      { id: 67, category: 'laws', level: 'basic', tag: '指数法則で計算しよう', prompt: 'a^{-2} \\cdot a^{-3}', answer: 'a^{-5}', distractors: ['a^6', 'a^{-6}', 'a'], tip: '負の指数どうしの積は足し算：$-2 + (-3) = -5$ → $a^{-5}$ です。' },
+      { id: 68, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: 'a^{1/2} \\cdot a^{1/2}', answer: 'a', distractors: ['a^{1/4}', 'a^2', '2a'], tip: '指数を足すと $\\frac{1}{2} + \\frac{1}{2} = 1$ なので $a^1 = a$ です。' },
+      { id: 69, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: 'a^{1/2} \\cdot a^{1/3}', answer: 'a^{5/6}', distractors: ['a^{1/6}', 'a^{2/5}', 'a^{2/6}'], tip: '通分して指数を足します：$\\frac{1}{2} + \\frac{1}{3} = \\frac{3+2}{6} = \\frac{5}{6}$ です。' },
+      { id: 70, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: 'a^{-2/3} \\cdot a^{1/6}', answer: 'a^{-1/2}', distractors: ['a^{-1/9}', 'a^{-1/3}', 'a^{-5/6}'], tip: '$-\\frac{2}{3} + \\frac{1}{6} = -\\frac{4}{6} + \\frac{1}{6} = -\\frac{3}{6} = -\\frac{1}{2}$ と約分します。' },
+      { id: 71, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: 'a^{-1/2} \\cdot a^{-1/2}', answer: 'a^{-1}', distractors: ['a^{1/4}', 'a', '1'], tip: '$-\\frac{1}{2} + \\left(-\\frac{1}{2}\\right) = -1$ なので $a^{-1}$ です。' },
+      { id: 72, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: 'a^{3/4} \\cdot a^{-1/4}', answer: 'a^{1/2}', distractors: ['a^{-3/16}', 'a', 'a^{1/4}'], tip: '$\\frac{3}{4} - \\frac{1}{4} = \\frac{2}{4} = \\frac{1}{2}$ になります。' },
+      { id: 73, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: 'a^{1/3} \\cdot a^{-5/6}', answer: 'a^{-1/2}', distractors: ['a^{-5/18}', 'a^{1/2}', 'a^{-4/3}'], tip: '$\\frac{1}{3} - \\frac{5}{6} = \\frac{2}{6} - \\frac{5}{6} = -\\frac{3}{6} = -\\frac{1}{2}$ です。' },
+      { id: 74, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: 'a \\cdot a^{-3/2}', answer: 'a^{-1/2}', distractors: ['a^{1/2}', 'a^{-3/2}', 'a^{5/2}'], tip: '$a = a^1$ なので、$1 - \\frac{3}{2} = -\\frac{1}{2}$ → $a^{-1/2}$ です。' },
+      { id: 75, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: 'a^{-2/5} \\cdot a^{-3/5}', answer: 'a^{-1}', distractors: ['a^{6/25}', 'a^0', 'a^{1/5}'], tip: '$-\\frac{2}{5} - \\frac{3}{5} = -\\frac{5}{5} = -1$ なので $a^{-1}$ です。' },
+
+      // --- 商の法則 a^p / a^q = a^(p-q)（10問） ---
+      { id: 76, category: 'laws', level: 'basic', tag: '指数法則で計算しよう', prompt: '\\frac{a^2}{a^5}', answer: 'a^{-3}', distractors: ['a^3', 'a^{2/5}', 'a^7'], tip: '割り算は指数の引き算：$2 - 5 = -3$ なので $a^{-3}$ です。' },
+      { id: 77, category: 'laws', level: 'basic', tag: '指数法則で計算しよう', prompt: '\\frac{a^{-2}}{a^{-5}}', answer: 'a^3', distractors: ['a^{-7}', 'a^{-3}', 'a^{2/5}'], tip: '符号の引き算に注意：$-2 - (-5) = -2 + 5 = 3$ → $a^3$ です！' },
+      { id: 78, category: 'laws', level: 'basic', tag: '指数法則で計算しよう', prompt: '\\frac{a^{-3}}{a^2}', answer: 'a^{-5}', distractors: ['a^{-1}', 'a^5', 'a^{-6}'], tip: '$-3 - 2 = -5$ なので $a^{-5}$ になります。' },
+      { id: 79, category: 'laws', level: 'basic', tag: '指数法則で計算しよう', prompt: '\\frac{a^3}{a^{-2}}', answer: 'a^5', distractors: ['a', 'a^{-5}', 'a^{-6}'], tip: '$3 - (-2) = 3 + 2 = 5$ なので $a^5$ です。' },
+      { id: 80, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: '\\frac{a^{1/2}}{a^{2/3}}', answer: 'a^{-1/6}', distractors: ['a^{7/6}', 'a^{1/6}', 'a^{3/4}'], tip: '$\\frac{1}{2} - \\frac{2}{3} = \\frac{3-4}{6} = -\\frac{1}{6}$ になります。' },
+      { id: 81, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: '\\frac{a^{1/3}}{a^{-2/3}}', answer: 'a', distractors: ['a^{-1/3}', 'a^{-2/9}', '1'], tip: '$\\frac{1}{3} - \\left(-\\frac{2}{3}\\right) = \\frac{3}{3} = 1$ なので $a^1 = a$ です！' },
+      { id: 82, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: '\\frac{a^{-1/2}}{a^{1/2}}', answer: 'a^{-1}', distractors: ['1', 'a', 'a^{-1/4}'], tip: '$-\\frac{1}{2} - \\frac{1}{2} = -1$ なので $a^{-1}$ です。同じ数ではないので $1$ ではありません！' },
+      { id: 83, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: '\\frac{a^{1/4}}{a^{3/4}}', answer: 'a^{-1/2}', distractors: ['a^{1/2}', 'a^{-1/4}', 'a'], tip: '$\\frac{1}{4} - \\frac{3}{4} = -\\frac{2}{4} = -\\frac{1}{2}$ です。' },
+      { id: 84, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: '\\frac{1}{a^{-3/4}}', answer: 'a^{3/4}', distractors: ['a^{-3/4}', 'a^{4/3}', 'a^{-4/3}'], tip: '$1 = a^0$ と考えると $0 - \\left(-\\frac{3}{4}\\right) = \\frac{3}{4}$ → $a^{3/4}$ です。' },
+      { id: 85, category: 'laws', level: 'standard', tag: '指数法則で計算しよう', prompt: '\\frac{a^{2/5}}{a^{-3/5}}', answer: 'a', distractors: ['a^{-1/5}', 'a^{-6/25}', 'a^{-1}'], tip: '$\\frac{2}{5} - \\left(-\\frac{3}{5}\\right) = \\frac{5}{5} = 1$ なので $a$ になります。' },
+
+      // --- 累乗の法則 (a^p)^q = a^(pq)（8問） ---
+      { id: 86, category: 'laws', level: 'basic', tag: '指数法則で計算しよう', prompt: '(a^{-2})^3', answer: 'a^{-6}', distractors: ['a', 'a^6', 'a^{-8}'], tip: 'カッコの累乗は指数の掛け算：$(-2) \\times 3 = -6$ → $a^{-6}$ です。' },
+      { id: 87, category: 'laws', level: 'basic', tag: '指数法則で計算しよう', prompt: '(a^{-3})^{-2}', answer: 'a^6', distractors: ['a^{-5}', 'a^{-6}', 'a^9'], tip: 'マイナス×マイナスでプラス：$(-3) \\times (-2) = 6$ → $a^6$ です。' },
+      { id: 88, category: 'laws', level: 'advanced', tag: '指数法則で計算しよう', prompt: '(a^{2/3})^6', answer: 'a^4', distractors: ['a^{20/3}', 'a^9', 'a^{1/9}'], tip: '$\\frac{2}{3} \\times 6 = 4$ なので $a^4$ になります。' },
+      { id: 89, category: 'laws', level: 'advanced', tag: '指数法則で計算しよう', prompt: '(a^{-3/4})^{-2}', answer: 'a^{3/2}', distractors: ['a^{-3/2}', 'a^{-11/4}', 'a^{2/3}'], tip: '$-\\frac{3}{4} \\times (-2) = \\frac{6}{4} = \\frac{3}{2}$ なので $a^{3/2}$ です。' },
+      { id: 90, category: 'laws', level: 'advanced', tag: '指数法則で計算しよう', prompt: '(a^{1/2})^{-2/3}', answer: 'a^{-1/3}', distractors: ['a^{-1/6}', 'a^{-3/4}', 'a^{1/3}'], tip: '$\\frac{1}{2} \\times \\left(-\\frac{2}{3}\\right) = -\\frac{1}{3}$ と約分できます。' },
+      { id: 91, category: 'laws', level: 'advanced', tag: '指数法則で計算しよう', prompt: '(a^{-3/2})^{-2/3}', answer: 'a', distractors: ['a^{-1}', 'a^{9/4}', '1'], tip: '$\\left(-\\frac{3}{2}\\right) \\times \\left(-\\frac{2}{3}\\right) = 1$ なので $a^1 = a$ です！' },
+      { id: 92, category: 'laws', level: 'advanced', tag: '指数法則で計算しよう', prompt: '(a^{3/5})^{-5}', answer: 'a^{-3}', distractors: ['a^3', 'a^{-22/5}', 'a^{-15}'], tip: '$\\frac{3}{5} \\times (-5) = -3$ なので $a^{-3}$ です。' },
+      { id: 93, category: 'laws', level: 'advanced', tag: '指数法則で計算しよう', prompt: '(a^{-1/3})^0', answer: '1', distractors: ['0', 'a^{-1/3}', 'a'], tip: '中身が何であっても（$a \\neq 0$）、$0$ 乗すれば必ず $1$ になります！' },
+
+      // --- 累乗根の計算を含む指数法則（7問）→ advanced ---
+      { id: 94, category: 'laws', level: 'advanced', tag: 'a^r の形にしよう', prompt: '\\sqrt{a} \\cdot \\sqrt[3]{a}', answer: 'a^{5/6}', distractors: ['a^{1/6}', 'a^{2/5}', 'a^{1/5}'], tip: '$a^{1/2} \\cdot a^{1/3} = a^{\\frac{1}{2} + \\frac{1}{3}} = a^{5/6}$ と分数指数に直して計算します。' },
+      { id: 95, category: 'laws', level: 'advanced', tag: 'a^r の形にしよう', prompt: '\\frac{\\sqrt[3]{a}}{\\sqrt{a}}', answer: 'a^{-1/6}', distractors: ['a^{1/6}', 'a^{-2/3}', 'a^{2/3}'], tip: '$\\frac{a^{1/3}}{a^{1/2}} = a^{\\frac{1}{3} - \\frac{1}{2}} = a^{-1/6}$ になります。' },
+      { id: 96, category: 'laws', level: 'advanced', tag: 'a^r の形にしよう', prompt: '\\sqrt[3]{a^2} \\cdot \\sqrt[6]{a}', answer: 'a^{5/6}', distractors: ['a^{1/3}', 'a^{1/9}', 'a^{3/9}'], tip: '$a^{2/3} \\cdot a^{1/6} = a^{\\frac{4}{6} + \\frac{1}{6}} = a^{5/6}$ です。' },
+      { id: 97, category: 'laws', level: 'advanced', tag: 'a^r の形にしよう', prompt: '\\frac{\\sqrt{a}}{\\sqrt[4]{a}}', answer: 'a^{1/4}', distractors: ['a^{3/4}', 'a^{-1/4}', 'a^{1/2}'], tip: '$\\frac{a^{1/2}}{a^{1/4}} = a^{\\frac{1}{2} - \\frac{1}{4}} = a^{1/4}$ になります。' },
+      { id: 98, category: 'laws', level: 'advanced', tag: 'a^r の形にしよう', prompt: '(\\sqrt[3]{a})^6', answer: 'a^2', distractors: ['a^3', 'a^{18}', 'a^{1/2}'], tip: '$(a^{1/3})^6 = a^{\\frac{1}{3} \\times 6} = a^2$ です。' },
+      { id: 99, category: 'laws', level: 'advanced', tag: 'a^r の形にしよう', prompt: '\\sqrt{\\sqrt[3]{a}}', answer: 'a^{1/6}', distractors: ['a^{1/5}', 'a^{2/3}', 'a^{3/2}'], tip: '$(a^{1/3})^{1/2} = a^{\\frac{1}{3} \\times \\frac{1}{2}} = a^{1/6}$ となります。' },
+      { id: 100, category: 'laws', level: 'advanced', tag: 'a^r の形にしよう', prompt: '\\sqrt[3]{a \\sqrt{a}}', answer: 'a^{1/2}', distractors: ['a^{3/2}', 'a^{1/6}', 'a^{2/3}'], tip: '中身は $a^1 \\cdot a^{1/2} = a^{3/2}$。その3乗根なので $(a^{3/2})^{1/3} = a^{1/2}$ です！' }
     ];
 
     /**
      * ==========================================================================
-     * 2. Web Audio API 効果音エンジン
+     * 2. Web Audio API 効果音エンジン（外部音声ファイル不要）
      * ==========================================================================
      */
-    class AudioFX {
+    class SoundEngine {
       constructor() {
         this.ctx = null;
         this.muted = false;
       }
 
-      boot() {
+      init() {
         if (!this.ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) this.ctx = new AC();
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
         }
         if (this.ctx && this.ctx.state === 'suspended') {
           this.ctx.resume();
         }
       }
 
-      beep(freq, type, dur, delay = 0, vol = 0.14) {
+      toggleMute() {
+        this.muted = !this.muted;
+        return this.muted;
+      }
+
+      playTone(freq, type, duration, startTime = 0, gainVal = 0.15) {
         if (this.muted) return;
-        this.boot();
+        this.init();
         if (!this.ctx) return;
-        const t = this.ctx.currentTime + delay;
+
+        const now = this.ctx.currentTime + startTime;
         const osc = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
+        const gain = this.ctx.createGain();
+
         osc.type = type;
-        osc.frequency.setValueAtTime(freq, t);
-        g.gain.setValueAtTime(vol, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        osc.connect(g);
-        g.connect(this.ctx.destination);
-        osc.start(t);
-        osc.stop(t + dur);
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration);
       }
 
-      correct(streak = 1) {
-        const up = Math.min(streak - 1, 8) * 28;
-        this.beep(587.33 + up, 'sine', 0.12, 0, 0.15);
-        this.beep(880 + up, 'sine', 0.22, 0.07, 0.17);
+      playCorrect(combo = 1) {
+        const pitchBoost = Math.min(combo - 1, 8) * 25;
+        this.playTone(660 + pitchBoost, 'sine', 0.14, 0, 0.16);
+        this.playTone(880 + pitchBoost, 'sine', 0.24, 0.08, 0.18);
       }
 
-      wrong() {
-        this.beep(180, 'sawtooth', 0.15, 0, 0.11);
-        this.beep(145, 'sawtooth', 0.25, 0.11, 0.11);
+      playWrong() {
+        this.playTone(190, 'sawtooth', 0.16, 0, 0.12);
+        this.playTone(155, 'sawtooth', 0.26, 0.12, 0.12);
       }
 
-      click() {
-        this.beep(540, 'sine', 0.05, 0, 0.07);
+      playTap() {
+        this.playTone(520, 'triangle', 0.06, 0, 0.08);
       }
 
-      clear() {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-          this.beep(f, 'triangle', 0.18, i * 0.08, 0.14);
-        });
+      playFanfare(isHighRank) {
+        if (isHighRank) {
+          this.playTone(523.25, 'triangle', 0.15, 0, 0.15);
+          this.playTone(659.25, 'triangle', 0.15, 0.1, 0.15);
+          this.playTone(783.99, 'triangle', 0.15, 0.2, 0.15);
+          this.playTone(1046.5, 'triangle', 0.4, 0.3, 0.18);
+        } else {
+          this.playTone(440, 'triangle', 0.18, 0, 0.14);
+          this.playTone(523.25, 'triangle', 0.3, 0.14, 0.14);
+        }
       }
     }
 
-    const fx = new AudioFX();
+    const sound = new SoundEngine();
 
     /**
      * ==========================================================================
-     * 3. TeX風数式レンダラー（数値専用・入れ子完全対応）
+     * 3. TeX品質のオフライン数式レンダラー
      * ==========================================================================
      */
     function renderMath(expr) {
-      return `<span class="tex-math">${parseExpr(expr)}</span>`;
+      return `<span class="tex-math">${parseMathToken(expr)}</span>`;
     }
 
-    function renderTextWithMath(text) {
-      return text.replace(/\$([^$]+)\$/g, (_, m) => renderMath(m));
+    // 解説文中の $...$ を一括でTeX数式HTMLに変換（未置換のTeXコマンドが残らないようフォールバックも実装）
+    function renderRichText(text) {
+      const converted = text.replace(/\$([^$]+)\$/g, (_, mathExpr) => renderMath(mathExpr));
+      return converted.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, (_, num, den) => renderMath(`\\frac{${num}}{${den}}`));
     }
 
-    function parseExpr(str) {
+    function parseMathToken(str) {
       str = str.trim();
       if (!str) return '';
 
+      // 0. 外側全体を囲む不要な波括弧 { ... } を解除
       while (str.startsWith('{') && str.endsWith('}')) {
-        const b = getBrace(str, 0);
-        if (b && b.end === str.length - 1) str = b.body.trim();
-        else break;
-      }
-
-      // 等号・不等号
-      for (const [sym, html] of [['\\neq', '&ne;'], ['=', '=']]) {
-        const parts = splitTop(str, sym);
-        if (parts.length > 1) {
-          return parts.map(p => parseExpr(p)).join(`<span class="tex-op">${html}</span>`);
+        const brace = extractBrace(str, 0);
+        if (brace && brace.endIndex === str.length - 1) {
+          str = brace.content.trim();
+        } else {
+          break;
         }
       }
 
-      // 加減算（トップレベル）
-      const addSub = splitAddSub(str);
-      if (addSub.length > 1) {
-        return addSub.map((t, i) => {
-          if (i === 0) return parseExpr(t.expr);
-          return `<span class="tex-op">${t.op === '+' ? '+' : '&minus;'}</span>${parseExpr(t.expr)}`;
+      // 1. 関係演算子（=, \neq）を含む式（トップレベルで分割）
+      const neqParts = splitTopLevel(str, '\\neq');
+      if (neqParts.length > 1) {
+        return neqParts.map(p => parseMathToken(p)).join('<span class="tex-op">&ne;</span>');
+      }
+      const eqParts = splitTopLevel(str, '=');
+      if (eqParts.length > 1) {
+        return eqParts.map(p => parseMathToken(p)).join('<span class="tex-op">=</span>');
+      }
+
+      // 2. トップレベルの + / - 演算子（例: 3 + (-5), 2 - 5, -2 + 5, -3 - (-4), 1 - \frac{3}{2}）
+      const addSubTokens = splitAddSubTopLevel(str);
+      if (addSubTokens.length > 1) {
+        return addSubTokens.map((tok, idx) => {
+          if (idx === 0) return parseMathToken(tok.expr);
+          const opHtml = tok.op === '+' ? '+' : '&minus;';
+          return `<span class="tex-op">${opHtml}</span>${parseMathToken(tok.expr)}`;
         }).join('');
       }
 
-      // 乗除算記号 \cdot, \times, \div
-      for (const [sym, cls, html] of [
-        ['\\cdot', 'tex-dot', '&middot;'],
-        ['\\times', 'tex-op', '&times;'],
-        ['\\div', 'tex-op', '&divide;']
-      ]) {
-        const parts = splitTop(str, sym);
-        if (parts.length > 1) {
-          return parts.map(p => parseExpr(p)).join(`<span class="${cls}">${html}</span>`);
-        }
+      // 3. 乗算ドット \cdot または \times を含む式（トップレベルで分割）
+      const cdotParts = splitTopLevel(str, '\\cdot');
+      if (cdotParts.length > 1) {
+        return cdotParts.map(p => parseMathToken(p)).join('<span class="tex-dot">&middot;</span>');
+      }
+      const timesParts = splitTopLevel(str, '\\times');
+      if (timesParts.length > 1) {
+        return timesParts.map(p => parseMathToken(p)).join('<span class="tex-op">&times;</span>');
       }
 
-      // \left( ... \right)^{exp} または \left( ... \right)
-      if (str.startsWith('\\left(')) {
-        const closeIdx = findCloseLeftParen(str, 0);
-        if (closeIdx !== -1) {
-          const inner = str.slice(6, closeIdx);
-          const rest = str.slice(closeIdx + 7).trim();
-          const parenHtml = `<span class="tex-big-paren-wrap"><span class="tex-big-paren">(</span>${parseExpr(inner)}<span class="tex-big-paren">)</span></span>`;
-          if (rest.startsWith('^')) {
-            const expClean = rest.slice(1).replace(/^\{|\}$/g, '');
-            return `<span class="tex-pow">${parenHtml}<span class="tex-exp">${renderExp(expClean)}</span></span>`;
-          }
-          return parenHtml;
-        }
-      }
-
-      // 通常のカッコ ( ... )^{exp} または ( ... )
+      // 4. カッコの累乗 (inner)^{exp} または (inner)^exp （例: (a^{-2})^3, (\sqrt[3]{a})^6）
       if (str.startsWith('(')) {
-        const closeP = findCloseParen(str, 0);
-        if (closeP !== -1) {
-          const inner = str.slice(1, closeP);
-          if (closeP === str.length - 1) {
-            return `<span class="tex-paren">(</span>${parseExpr(inner)}<span class="tex-paren">)</span>`;
+        const closeParen = findMatchingParen(str, 0);
+        if (closeParen !== -1) {
+          if (closeParen === str.length - 1) {
+            return `<span class="tex-paren">(</span>${parseMathToken(str.slice(1, closeParen))}<span class="tex-paren">)</span>`;
           }
-          if (str[closeP + 1] === '^') {
-            const expRaw = str.slice(closeP + 2);
-            const expClean = expRaw.startsWith('{') && expRaw.endsWith('}') ? expRaw.slice(1, -1) : expRaw;
-            return `<span class="tex-pow"><span class="tex-paren">(</span>${parseExpr(inner)}<span class="tex-paren">)</span><span class="tex-exp">${renderExp(expClean)}</span></span>`;
+          if (str[closeParen + 1] === '^') {
+            const inner = str.slice(1, closeParen);
+            const expRaw = str.slice(closeParen + 2);
+            const expClean = expRaw.startsWith('{') && expRaw.endsWith('}')
+              ? expRaw.slice(1, -1)
+              : expRaw;
+            return `<span class="tex-pow"><span class="tex-paren">(</span>${parseMathToken(inner)}<span class="tex-paren">)</span><span class="tex-exp">${renderExponent(expClean)}</span></span>`;
           }
         }
       }
 
-      // 先頭マイナス
+      // 5. \left( ... \right) を含む式（例: \left(-\frac{2}{3}\right)）
+      if (str.startsWith('\\left(') && str.endsWith('\\right)')) {
+        const inner = str.slice(6, -7);
+        return `<span class="tex-paren">(</span>${parseMathToken(inner)}<span class="tex-paren">)</span>`;
+      }
+
+      // 6. 先頭マイナス符号（例: -\frac{2}{3}, -\sqrt{a}, -(-5), -a^{1/2}）
       if (str.startsWith('-') && str.length > 1 && !/^-\d+$/.test(str)) {
-        return `<span class="tex-num">&minus;</span>${parseExpr(str.slice(1))}`;
+        return `<span class="tex-num">&minus;</span>${parseMathToken(str.slice(1))}`;
       }
 
-      // 分数 \frac{num}{den}
+      // 7. \frac{num}{den} の解析
       if (str.startsWith('\\frac{')) {
-        const b1 = getBrace(str, 5);
-        if (b1) {
-          const b2 = getBrace(str, b1.end + 1);
-          if (b2 && b2.end === str.length - 1) {
-            return `<span class="tex-frac"><span class="tex-frac-num">${parseExpr(b1.body)}</span><span class="tex-frac-den">${parseExpr(b2.body)}</span></span>`;
+        const firstBrace = extractBrace(str, 5);
+        if (firstBrace) {
+          const secondBrace = extractBrace(str, firstBrace.endIndex + 1);
+          if (secondBrace && secondBrace.endIndex === str.length - 1) {
+            return `<span class="tex-frac">
+              <span class="tex-frac-num">${parseMathToken(firstBrace.content)}</span>
+              <span class="tex-frac-den">${parseMathToken(secondBrace.content)}</span>
+            </span>`;
           }
         }
       }
 
-      // 係数 + 根号（例: 4\sqrt{2}, 3\sqrt{3}, 2\sqrt{4}）
-      const sqrtIdx = findTopStr(str, '\\sqrt');
-      if (sqrtIdx > 0) {
-        return `${parseExpr(str.slice(0, sqrtIdx))}${parseExpr(str.slice(sqrtIdx))}`;
+      // 8. 掛け合わせ（例: a\sqrt{a}）
+      const sqrtSplitIdx = findTopLevelSubstring(str, '\\sqrt');
+      if (sqrtSplitIdx > 0) {
+        const leftPart = str.slice(0, sqrtSplitIdx);
+        const rightPart = str.slice(sqrtSplitIdx);
+        return `${parseMathToken(leftPart)}${parseMathToken(rightPart)}`;
       }
 
-      // 累乗根 \sqrt[n]{body} or \sqrt{body}
+      // 9. \sqrt[n]{body} または \sqrt{body}（入れ子 \sqrt{\sqrt[3]{a}}, \sqrt[3]{a \sqrt{a}} にも対応）
       if (str.startsWith('\\sqrt')) {
         let idxHtml = '';
-        let bStart = 5;
+        let bodyStart = 5;
         if (str[5] === '[') {
-          const endB = str.indexOf(']', 6);
-          idxHtml = `<span class="tex-root-index">${str.slice(6, endB)}</span>`;
-          bStart = endB + 1;
+          const closeBracket = str.indexOf(']', 6);
+          const n = str.slice(6, closeBracket);
+          idxHtml = `<span class="tex-root-index">${n}</span>`;
+          bodyStart = closeBracket + 1;
         }
-        const bBody = getBrace(str, bStart);
-        const content = bBody ? bBody.body : '';
-        const svg = `<svg class="tex-root-svg" viewBox="0 0 16 26" preserveAspectRatio="none"><path d="M 1 15.2 L 4.6 13.4 L 9.2 24.2 L 15.2 1.6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-        return `<span class="tex-root">${idxHtml}${svg}<span class="tex-radicand">${parseExpr(content)}</span></span>`;
+        const bodyBrace = extractBrace(str, bodyStart);
+        const bodyContent = bodyBrace ? bodyBrace.content : '';
+        const svgRoot = `<svg class="tex-root-svg" viewBox="0 0 16 26" preserveAspectRatio="none">
+          <path d="M 1 15.2 L 4.6 13.4 L 9.2 24.2 L 15.2 1.6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+        return `<span class="tex-root">${idxHtml}${svgRoot}<span class="tex-radicand">${parseMathToken(bodyContent)}</span></span>`;
       }
 
-      // 数値または英字の累乗: 2^{1/2}, 8^{-2/3}, 2^3, p^r
-      const powMatch = str.match(/^(\d+|[a-zA-Z])\^\{(.+)\}$/) || str.match(/^(\d+|[a-zA-Z])\^([-\w]+)$/);
+      // 10. 係数 + 底^{指数} または 底^指数 （例: a^{1/2}, a^{-2/3}, a^{\frac{1}{3}}, a^0）
+      const powMatch = str.match(/^(-?\d*)([a-zA-Z])\^\{(.+)\}$/) || str.match(/^(-?\d*)([a-zA-Z])\^([-\w]+)$/);
       if (powMatch) {
-        const base = powMatch[1];
-        const expStr = powMatch[2];
-        const baseCls = /^\d+$/.test(base) ? 'tex-num' : 'tex-var';
-        return `<span class="tex-pow"><span class="${baseCls}">${base}</span><span class="tex-exp">${renderExp(expStr)}</span></span>`;
+        const coeff = powMatch[1];
+        const base = powMatch[2];
+        const expStr = powMatch[3];
+        const coeffHtml = coeff
+          ? `<span class="tex-num">${coeff === '-' ? '&minus;' : coeff}</span>`
+          : '';
+        return `<span class="tex-pow">${coeffHtml}<span class="tex-var">${base}</span><span class="tex-exp">${renderExponent(expStr)}</span></span>`;
       }
 
-      // 数値のみの分数（例: 1/2）
+      // 11. 係数 + 変数（例: 2a, 3a, -a, a）
+      const varMatch = str.match(/^(-?\d*)([a-zA-Z])$/);
+      if (varMatch) {
+        const coeff = varMatch[1];
+        const base = varMatch[2];
+        const coeffHtml = coeff
+          ? `<span class="tex-num">${coeff === '-' ? '&minus;' : coeff}</span>`
+          : '';
+        return `${coeffHtml}<span class="tex-var">${base}</span>`;
+      }
+
+      // 12. 分数単体（例: 1/2）
       if (/^-?\d+\/\d+$/.test(str)) {
-        return renderExp(str);
+        return renderExponent(str);
       }
 
-      // 英字単体
-      if (/^[a-zA-Z]$/.test(str)) {
-        return `<span class="tex-var">${str}</span>`;
-      }
-
-      return `<span class="tex-num">${str.replace(/-/g, '&minus;')}</span>`;
+      // 13. 単なる数字
+      return `<span class="tex-num">${str.replace('-', '&minus;')}</span>`;
     }
 
-    function renderExp(expStr) {
-      let clean = expStr.trim();
+    function splitTopLevel(str, delimiter) {
+      const parts = [];
+      let braceDepth = 0;
+      let parenDepth = 0;
+      let lastIdx = 0;
 
-      // 指数内に演算子（+, -, \times, \cdot）が含まれる場合は式として再帰パース
-      if (
-        splitAddSub(clean).length > 1 ||
-        splitTop(clean, '\\times').length > 1 ||
-        splitTop(clean, '\\cdot').length > 1
-      ) {
-        return parseExpr(clean);
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (ch === '{') braceDepth++;
+        else if (ch === '}') braceDepth--;
+        else if (ch === '(') parenDepth++;
+        else if (ch === ')') parenDepth--;
+
+        if (braceDepth === 0 && parenDepth === 0 && str.startsWith(delimiter, i)) {
+          parts.push(str.slice(lastIdx, i));
+          i += delimiter.length - 1;
+          lastIdx = i + 1;
+        }
       }
+      parts.push(str.slice(lastIdx));
+      return parts;
+    }
 
-      let neg = false;
+    function findMatchingParen(str, openIdx) {
+      if (str[openIdx] !== '(') return -1;
+      let depth = 0;
+      for (let i = openIdx; i < str.length; i++) {
+        if (str[i] === '(') depth++;
+        else if (str[i] === ')') {
+          depth--;
+          if (depth === 0) return i;
+        }
+      }
+      return -1;
+    }
+
+    function splitAddSubTopLevel(str) {
+      const tokens = [];
+      let braceDepth = 0;
+      let parenDepth = 0;
+      let lastIdx = 0;
+      let currentOp = null;
+
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (ch === '{') braceDepth++;
+        else if (ch === '}') braceDepth--;
+        else if (ch === '(') parenDepth++;
+        else if (ch === ')') parenDepth--;
+
+        if (braceDepth === 0 && parenDepth === 0 && (ch === '+' || ch === '-')) {
+          const prevPart = str.slice(lastIdx, i).trim();
+          if (prevPart.length > 0) {
+            tokens.push({ op: currentOp, expr: prevPart });
+            currentOp = ch;
+            lastIdx = i + 1;
+          }
+        }
+      }
+      const tail = str.slice(lastIdx).trim();
+      if (tail.length > 0) {
+        tokens.push({ op: currentOp, expr: tail });
+      }
+      return tokens;
+    }
+
+    function findTopLevelSubstring(str, target) {
+      let braceDepth = 0;
+      let parenDepth = 0;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (ch === '{') braceDepth++;
+        else if (ch === '}') braceDepth--;
+        else if (ch === '(') parenDepth++;
+        else if (ch === ')') parenDepth--;
+
+        if (braceDepth === 0 && parenDepth === 0 && str.startsWith(target, i)) {
+          return i;
+        }
+      }
+      return -1;
+    }
+
+    function renderExponent(expStr) {
+      let isNeg = false;
+      let clean = expStr.trim();
       if (clean.startsWith('-')) {
-        neg = true;
+        isNeg = true;
         clean = clean.slice(1).trim();
       }
-      const minus = neg ? `<span class="tex-exp-minus">&minus;</span>` : '';
+      const minusHtml = isNeg ? `<span class="tex-exp-minus">&minus;</span>` : '';
 
+      // 指数の中に \frac{num}{den} がある場合（例: a^{\frac{1}{3}}, a^{-\frac{2}{3}}）
       if (clean.startsWith('\\frac{')) {
-        const b1 = getBrace(clean, 5);
-        if (b1) {
-          const b2 = getBrace(clean, b1.end + 1);
-          if (b2 && b2.end === clean.length - 1) {
-            return `${minus}<span class="tex-frac"><span class="tex-frac-num">${parseExpr(b1.body)}</span><span class="tex-frac-den">${parseExpr(b2.body)}</span></span>`;
+        const firstBrace = extractBrace(clean, 5);
+        if (firstBrace) {
+          const secondBrace = extractBrace(clean, firstBrace.endIndex + 1);
+          if (secondBrace && secondBrace.endIndex === clean.length - 1) {
+            return `${minusHtml}<span class="tex-frac">
+              <span class="tex-frac-num">${parseMathToken(firstBrace.content)}</span>
+              <span class="tex-frac-den">${parseMathToken(secondBrace.content)}</span>
+            </span>`;
           }
         }
       }
 
       if (clean.includes('/')) {
-        const [n, d] = clean.split('/');
-        return `${minus}<span class="tex-frac"><span class="tex-frac-num"><span class="tex-num">${n}</span></span><span class="tex-frac-den"><span class="tex-num">${d}</span></span></span>`;
+        const [num, den] = clean.split('/');
+        return `${minusHtml}<span class="tex-frac">
+          <span class="tex-frac-num"><span class="tex-num">${num}</span></span>
+          <span class="tex-frac-den"><span class="tex-num">${den}</span></span>
+        </span>`;
       }
-
-      const cls = /^[a-zA-Z]+$/.test(clean) ? 'tex-var' : 'tex-num';
-      return `${minus}<span class="${cls}">${clean}</span>`;
+      const isAlpha = /^[a-zA-Z]+$/.test(clean);
+      return `${minusHtml}<span class="${isAlpha ? 'tex-var' : 'tex-num'}">${clean}</span>`;
     }
 
-    function getBrace(str, openIdx) {
+    function extractBrace(str, openIdx) {
       if (str[openIdx] !== '{') return null;
-      let d = 0;
+      let depth = 0;
       for (let i = openIdx; i < str.length; i++) {
-        if (str[i] === '{') d++;
+        if (str[i] === '{') depth++;
         else if (str[i] === '}') {
-          d--;
-          if (d === 0) return { body: str.slice(openIdx + 1, i), end: i };
+          depth--;
+          if (depth === 0) {
+            return {
+              content: str.slice(openIdx + 1, i),
+              endIndex: i
+            };
+          }
         }
       }
       return null;
     }
 
-    function findCloseParen(str, openIdx) {
-      let d = 0;
-      for (let i = openIdx; i < str.length; i++) {
-        if (str[i] === '(') d++;
-        else if (str[i] === ')') {
-          d--;
-          if (d === 0) return i;
-        }
-      }
-      return -1;
-    }
-
-    function findCloseLeftParen(str, openIdx) {
-      let d = 0;
-      for (let i = openIdx; i < str.length; i++) {
-        if (str.startsWith('\\left(', i)) {
-          d++;
-          i += 5;
-        } else if (str.startsWith('\\right)', i)) {
-          d--;
-          if (d === 0) return i;
-          i += 6;
-        }
-      }
-      return -1;
-    }
-
-    function splitTop(str, delim) {
-      const out = [];
-      let bd = 0, pd = 0, last = 0;
-      for (let i = 0; i < str.length; i++) {
-        if (str.startsWith('\\left(', i)) { pd++; i += 5; continue; }
-        if (str.startsWith('\\right)', i)) { pd--; i += 6; continue; }
-        if (str[i] === '{') bd++;
-        else if (str[i] === '}') bd--;
-        else if (str[i] === '(') pd++;
-        else if (str[i] === ')') pd--;
-        if (bd === 0 && pd === 0 && str.startsWith(delim, i)) {
-          out.push(str.slice(last, i));
-          i += delim.length - 1;
-          last = i + 1;
-        }
-      }
-      out.push(str.slice(last));
-      return out;
-    }
-
-    function splitAddSub(str) {
-      const out = [];
-      let bd = 0, pd = 0, last = 0, op = null;
-      for (let i = 0; i < str.length; i++) {
-        if (str.startsWith('\\left(', i)) { pd++; i += 5; continue; }
-        if (str.startsWith('\\right)', i)) { pd--; i += 6; continue; }
-        if (str[i] === '{') bd++;
-        else if (str[i] === '}') bd--;
-        else if (str[i] === '(') pd++;
-        else if (str[i] === ')') pd--;
-        if (bd === 0 && pd === 0 && (str[i] === '+' || str[i] === '-')) {
-          const prev = str.slice(last, i).trim();
-          if (prev.length > 0) {
-            out.push({ op, expr: prev });
-            op = str[i];
-            last = i + 1;
-          }
-        }
-      }
-      const tail = str.slice(last).trim();
-      if (tail.length > 0) out.push({ op, expr: tail });
-      return out;
-    }
-
-    function findTopStr(str, target) {
-      let bd = 0, pd = 0;
-      for (let i = 0; i < str.length; i++) {
-        if (str.startsWith('\\left(', i)) { pd++; i += 5; continue; }
-        if (str.startsWith('\\right)', i)) { pd--; i += 6; continue; }
-        if (str[i] === '{') bd++;
-        else if (str[i] === '}') bd--;
-        else if (str[i] === '(') pd++;
-        else if (str[i] === ')') pd--;
-        if (bd === 0 && pd === 0 && str.startsWith(target, i)) return i;
-      }
-      return -1;
-    }
-
-    function shuffleArray(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      return a;
+      return copy;
     }
 
     /**
      * ==========================================================================
-     * 4. アプリケーション状態 & コントローラ
+     * 4. クイズ進行状態 & コントロール
      * ==========================================================================
      */
-    const app = {
-      category: 'all',    // 'all' | 'convert' | 'evaluate' | 'calc'
-      level: 'all',       // 'all' | 'basic' | 'standard' | 'advanced'
-      count: 10,          // 10 | 20
-      timeSec: 8,         // 8 | 0
+    const state = {
+      selectedMode: 'all',     // 'all' | 'to_exp' | 'from_exp' | 'laws'
+      selectedLevel: 'all',    // 'all' | 'basic' | 'standard' | 'advanced'
+      questionsPerRound: 10,   // 10 | 20
+      timeLimitSec: 7,         // 7 | 0 (0 = 無制限)
 
-      deck: [],
-      idx: 0,
-      passed: 0,
-      streak: 0,
-      maxStreak: 0,
-      mistakes: [],
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      wrongItems: [],
+      responseTimes: [],
 
-      locked: false,
-      startTime: 0,
-      rafId: null,
-      nextTimer: null
+      isAnswered: false,
+      questionStartTime: 0,
+      timerRafId: null,
+      autoNextTimeoutId: null
     };
 
-    const dom = {
-      views: {
-        home: document.getElementById('homeView'),
-        quiz: document.getElementById('quizView'),
-        result: document.getElementById('resultView')
+    const el = {
+      screens: {
+        start: document.getElementById('startScreen'),
+        quiz: document.getElementById('quizScreen'),
+        result: document.getElementById('resultScreen')
       },
-      soundBtn: document.getElementById('soundBtn'),
-      soundEmoji: document.getElementById('soundEmoji'),
-      soundText: document.getElementById('soundText'),
-      categorySelector: document.getElementById('categorySelector'),
+      soundToggleBtn: document.getElementById('soundToggleBtn'),
+      soundIcon: document.getElementById('soundIcon'),
+      soundLabel: document.getElementById('soundLabel'),
+      modeLabelToExp: document.getElementById('modeLabelToExp'),
+      modeLabelFromExp: document.getElementById('modeLabelFromExp'),
+      availableCountHint: document.getElementById('availableCountHint'),
+      countModeAll: document.getElementById('countModeAll'),
+      countModeToExp: document.getElementById('countModeToExp'),
+      countModeFromExp: document.getElementById('countModeFromExp'),
+      countModeLaws: document.getElementById('countModeLaws'),
+      modeSelector: document.getElementById('modeSelector'),
       levelSelector: document.getElementById('levelSelector'),
-      poolCountLabel: document.getElementById('poolCountLabel'),
-      badgeAll: document.getElementById('badgeAll'),
-      badgeConvert: document.getElementById('badgeConvert'),
-      badgeEvaluate: document.getElementById('badgeEvaluate'),
-      badgeCalc: document.getElementById('badgeCalc'),
-      numSelector: document.getElementById('numSelector'),
-      secSelector: document.getElementById('secSelector'),
-      startSessionBtn: document.getElementById('startSessionBtn'),
+      countSelector: document.getElementById('countSelector'),
+      timeSelector: document.getElementById('timeSelector'),
+      startBtn: document.getElementById('startBtn'),
 
-      // Quiz
-      abortQuizBtn: document.getElementById('abortQuizBtn'),
-      quizBarFill: document.getElementById('quizBarFill'),
-      quizCounter: document.getElementById('quizCounter'),
-      timerLine: document.getElementById('timerLine'),
-      timerInner: document.getElementById('timerInner'),
-      quizTaskLabel: document.getElementById('quizTaskLabel'),
-      streakPill: document.getElementById('streakPill'),
-      quizExprDisplay: document.getElementById('quizExprDisplay'),
-      optionsGrid: document.getElementById('optionsGrid'),
-      expBox: document.getElementById('expBox'),
-      expTitle: document.getElementById('expTitle'),
-      expBody: document.getElementById('expBody'),
-      proceedBtn: document.getElementById('proceedBtn'),
+      quitBtn: document.getElementById('quitBtn'),
+      progressFill: document.getElementById('progressFill'),
+      progressText: document.getElementById('progressText'),
+      timerTrack: document.getElementById('timerTrack'),
+      timerFill: document.getElementById('timerFill'),
+      directionTag: document.getElementById('directionTag'),
+      comboBadge: document.getElementById('comboBadge'),
+      questionMath: document.getElementById('questionMath'),
+      judgeOverlay: document.getElementById('judgeOverlay'),
+      judgeMark: document.getElementById('judgeMark'),
+      choicesGrid: document.getElementById('choicesGrid'),
+      feedbackPanel: document.getElementById('feedbackPanel'),
+      feedbackHeader: document.getElementById('feedbackHeader'),
+      feedbackText: document.getElementById('feedbackText'),
+      nextBtn: document.getElementById('nextBtn'),
 
-      // Result
-      gradeCircle: document.getElementById('gradeCircle'),
-      summaryHeading: document.getElementById('summaryHeading'),
-      kpiScore: document.getElementById('kpiScore'),
-      kpiRate: document.getElementById('kpiRate'),
-      kpiThirdLbl: document.getElementById('kpiThirdLbl'),
-      kpiThirdVal: document.getElementById('kpiThirdVal'),
-      revengeStartBtn: document.getElementById('revengeStartBtn'),
-      revengeNum: document.getElementById('revengeNum'),
-      replayBtn: document.getElementById('replayBtn'),
-      backHomeBtn: document.getElementById('backHomeBtn'),
-      mistakeSection: document.getElementById('mistakeSection'),
-      mistakeList: document.getElementById('mistakeList')
+      rankBadge: document.getElementById('rankBadge'),
+      resultMessage: document.getElementById('resultMessage'),
+      statAccuracy: document.getElementById('statAccuracy'),
+      statAvgTime: document.getElementById('statAvgTime'),
+      statMaxCombo: document.getElementById('statMaxCombo'),
+      revengeBtn: document.getElementById('revengeBtn'),
+      wrongCountSpan: document.getElementById('wrongCountSpan'),
+      retryBtn: document.getElementById('retryBtn'),
+      homeBtn: document.getElementById('homeBtn'),
+      reviewContainer: document.getElementById('reviewContainer'),
+      reviewList: document.getElementById('reviewList')
     };
 
-    // ホーム画面の例文をTeX数式で初期化
-    document.getElementById('exConvert').innerHTML = `例: ${renderMath('\\sqrt{2}')} ⇔ ${renderMath('2^{1/2}')}, ${renderMath('\\frac{1}{\\sqrt{8}}')} ⇔ ${renderMath('2^{-3/2}')}`;
-    document.getElementById('exEvaluate').innerHTML = `例: ${renderMath('8^{2/3}')} = ${renderMath('4')}, ${renderMath('16^{-3/4}')} = ${renderMath('\\frac{1}{8}')}`;
-    document.getElementById('exCalc').innerHTML = `例: ${renderMath('2^{1/2} \\cdot 2^{3/2}')} = ${renderMath('4')}, ${renderMath('\\frac{\\sqrt[3]{16}}{\\sqrt[3]{2}}')} = ${renderMath('2')}`;
-
-    function getFilteredPool(overrideCat = null) {
-      const targetCat = overrideCat || app.category;
-      return NUMBER_QUESTIONS.filter(item => {
-        const matchCat = targetCat === 'all' || item.cat === targetCat;
-        const matchLvl = app.level === 'all' || item.level === app.level;
-        return matchCat && matchLvl;
-      });
-    }
-
-    function updateFilterCounts() {
-      const pool = getFilteredPool();
-      const actualCount = Math.min(app.count, pool.length);
-
-      dom.badgeAll.textContent = `${getFilteredPool('all').length}問`;
-      dom.badgeConvert.textContent = `${getFilteredPool('convert').length}問`;
-      dom.badgeEvaluate.textContent = `${getFilteredPool('evaluate').length}問`;
-      dom.badgeCalc.textContent = `${getFilteredPool('calc').length}問`;
-      dom.poolCountLabel.textContent = `対象: ${pool.length}問`;
-
-      if (pool.length === 0) {
-        dom.startSessionBtn.disabled = true;
-        dom.startSessionBtn.style.opacity = '0.5';
-        dom.startSessionBtn.textContent = '該当する問題がありません';
-      } else {
-        dom.startSessionBtn.disabled = false;
-        dom.startSessionBtn.style.opacity = '1';
-        dom.startSessionBtn.textContent = `スタート（${actualCount}問）`;
-      }
-    }
-
-    updateFilterCounts();
-
-    function switchView(name) {
-      Object.values(dom.views).forEach(v => v.classList.remove('active'));
-      dom.views[name].classList.add('active');
+    function showScreen(screenKey) {
+      Object.values(el.screens).forEach(s => s.classList.remove('active'));
+      el.screens[screenKey].classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function stopAllTimers() {
-      if (app.rafId) cancelAnimationFrame(app.rafId);
-      if (app.nextTimer) clearTimeout(app.nextTimer);
-      app.rafId = null;
-      app.nextTimer = null;
+    function getFilteredPool(overrideMode = null) {
+      const targetMode = overrideMode || state.selectedMode;
+      return QUESTION_BANK.filter(q => {
+        const matchMode = targetMode === 'all' || q.category === targetMode;
+        const matchLevel = state.selectedLevel === 'all' || q.level === state.selectedLevel;
+        return matchMode && matchLevel;
+      });
     }
 
-    function startSession(customDeck = null) {
-      fx.boot();
-      fx.click();
-      stopAllTimers();
-
+    function updateStartButtonUI() {
       const pool = getFilteredPool();
-      const actualCount = Math.min(app.count, pool.length);
-      const selected = customDeck || shuffleArray(pool).slice(0, actualCount);
+      const actualCount = Math.min(state.questionsPerRound, pool.length);
 
-      app.deck = selected.map(item => ({
-        raw: item,
-        options: shuffleArray([
-          { expr: item.ans, ok: true },
-          ...item.dist.map(d => ({ expr: d, ok: false }))
-        ])
-      }));
+      // 選択中の難易度に応じた各モードの該当問題数を更新
+      el.countModeAll.textContent = `${getFilteredPool('all').length}問`;
+      el.countModeToExp.textContent = `${getFilteredPool('to_exp').length}問`;
+      el.countModeFromExp.textContent = `${getFilteredPool('from_exp').length}問`;
+      el.countModeLaws.textContent = `${getFilteredPool('laws').length}問`;
 
-      app.idx = 0;
-      app.passed = 0;
-      app.streak = 0;
-      app.maxStreak = 0;
-      app.mistakes = [];
-
-      switchView('quiz');
-      loadQuizCard();
+      el.availableCountHint.textContent = `対象: ${pool.length}問`;
+      if (pool.length === 0) {
+        el.startBtn.disabled = true;
+        el.startBtn.style.opacity = '0.5';
+        el.startBtn.textContent = 'この組み合わせの問題はありません';
+      } else {
+        el.startBtn.disabled = false;
+        el.startBtn.style.opacity = '1';
+        el.startBtn.textContent = `スタート（${actualCount}問挑戦）`;
+      }
     }
 
-    // ------------------------------------------------------------------------
-    // 4択クイズロジック
-    // ------------------------------------------------------------------------
-    function loadQuizCard() {
-      stopAllTimers();
-      app.locked = false;
+    function buildQuestionList(customSource = null) {
+      const filtered = getFilteredPool();
+      const actualCount = Math.min(state.questionsPerRound, filtered.length);
+      const pool = customSource || shuffle(filtered).slice(0, actualCount);
 
-      const current = app.deck[app.idx];
-      const total = app.deck.length;
+      return pool.map(item => {
+        const choices = shuffle([
+          { expr: item.answer, isCorrect: true },
+          ...item.distractors.map(d => ({ expr: d, isCorrect: false }))
+        ]);
 
-      dom.quizCounter.textContent = `${app.idx + 1} / ${total}`;
-      dom.quizBarFill.style.width = `${(app.idx / total) * 100}%`;
+        return {
+          baseItem: item,
+          tag: item.tag,
+          promptExpr: item.prompt,
+          correctExpr: item.answer,
+          choices,
+          tip: item.tip
+        };
+      });
+    }
 
-      dom.quizTaskLabel.innerHTML = current.raw.task.replace(/(\d\^r)/g, m => renderMath(m));
-      dom.quizExprDisplay.innerHTML = renderMath(current.raw.q);
+    function startQuiz(revengeSource = null) {
+      sound.init();
+      sound.playTap();
+      clearTimers();
 
-      if (app.streak >= 2) {
-        dom.streakPill.textContent = `🔥 ${app.streak}連続正解`;
-        dom.streakPill.classList.add('show');
+      state.questions = buildQuestionList(revengeSource);
+      state.currentIndex = 0;
+      state.score = 0;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.wrongItems = [];
+      state.responseTimes = [];
+
+      showScreen('quiz');
+      renderCurrentQuestion();
+    }
+
+    function clearTimers() {
+      if (state.timerRafId) {
+        cancelAnimationFrame(state.timerRafId);
+        state.timerRafId = null;
+      }
+      if (state.autoNextTimeoutId) {
+        clearTimeout(state.autoNextTimeoutId);
+        state.autoNextTimeoutId = null;
+      }
+    }
+
+    function renderCurrentQuestion() {
+      clearTimers();
+      state.isAnswered = false;
+
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+
+      el.progressText.textContent = `${state.currentIndex + 1} / ${total}`;
+      el.progressFill.style.width = `${(state.currentIndex / total) * 100}%`;
+
+      el.directionTag.innerHTML = q.tag.includes('a^r')
+        ? `${renderMath('a^r')} の形にしよう`
+        : q.tag;
+
+      if (state.combo >= 2) {
+        el.comboBadge.textContent = `${state.combo} COMBO!`;
+        el.comboBadge.classList.add('visible');
       } else {
-        dom.streakPill.classList.remove('show');
+        el.comboBadge.classList.remove('visible');
       }
 
-      dom.expBox.className = 'exp-box';
-      dom.optionsGrid.innerHTML = '';
+      el.questionMath.innerHTML = renderMath(q.promptExpr);
 
-      current.options.forEach((opt, i) => {
+      el.judgeOverlay.className = 'judge-overlay';
+      el.feedbackPanel.className = 'feedback-panel';
+
+      el.choicesGrid.innerHTML = '';
+      q.choices.forEach((choice, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'opt-card';
-        btn.innerHTML = `<span class="opt-num">${i + 1}</span>${renderMath(opt.expr)}`;
-        btn.addEventListener('click', () => submitQuizAnswer(i));
-        dom.optionsGrid.appendChild(btn);
+        btn.className = 'choice-btn';
+        btn.innerHTML = `<span class="key-hint">${idx + 1}</span>${renderMath(choice.expr)}`;
+        btn.addEventListener('click', () => handleAnswer(idx));
+        el.choicesGrid.appendChild(btn);
       });
 
-      app.startTime = performance.now();
-      if (app.timeSec > 0) {
-        dom.timerLine.style.visibility = 'visible';
-        runQuizTimer();
+      state.questionStartTime = performance.now();
+      if (state.timeLimitSec > 0) {
+        el.timerTrack.style.visibility = 'visible';
+        startTimerLoop();
       } else {
-        dom.timerLine.style.visibility = 'hidden';
+        el.timerTrack.style.visibility = 'hidden';
       }
     }
 
-    function runQuizTimer() {
-      const limit = app.timeSec * 1000;
-      dom.timerInner.style.width = '100%';
-      dom.timerInner.className = 'timer-inner';
+    function startTimerLoop() {
+      const limitMs = state.timeLimitSec * 1000;
+      el.timerFill.style.width = '100%';
+      el.timerFill.className = 'timer-fill';
 
-      const step = (now) => {
-        if (app.locked) return;
-        const ratio = Math.max(0, 1 - (now - app.startTime) / limit);
-        dom.timerInner.style.width = `${ratio * 100}%`;
-        if (ratio < 0.25) dom.timerInner.className = 'timer-inner crit';
-        else if (ratio < 0.5) dom.timerInner.className = 'timer-inner warn';
+      function tick(now) {
+        if (state.isAnswered) return;
+        const elapsed = now - state.questionStartTime;
+        const remainingRatio = Math.max(0, 1 - elapsed / limitMs);
 
-        if (ratio <= 0) submitQuizAnswer(-1, true);
-        else app.rafId = requestAnimationFrame(step);
-      };
-      app.rafId = requestAnimationFrame(step);
+        el.timerFill.style.width = `${remainingRatio * 100}%`;
+        if (remainingRatio < 0.25) {
+          el.timerFill.className = 'timer-fill danger';
+        } else if (remainingRatio < 0.5) {
+          el.timerFill.className = 'timer-fill warning';
+        }
+
+        if (remainingRatio <= 0) {
+          handleAnswer(-1, true);
+        } else {
+          state.timerRafId = requestAnimationFrame(tick);
+        }
+      }
+
+      state.timerRafId = requestAnimationFrame(tick);
     }
 
-    function submitQuizAnswer(choiceIdx, timeout = false) {
-      if (app.locked) return;
-      app.locked = true;
-      stopAllTimers();
+    function handleAnswer(selectedIndex, isTimeout = false) {
+      if (state.isAnswered) return;
+      state.isAnswered = true;
+      clearTimers();
 
-      const current = app.deck[app.idx];
-      const cards = Array.from(dom.optionsGrid.querySelectorAll('.opt-card'));
-      const isOk = !timeout && choiceIdx >= 0 && current.options[choiceIdx].ok;
+      const elapsedSec = (performance.now() - state.questionStartTime) / 1000;
+      const recordedSec = state.timeLimitSec > 0
+        ? Math.min(elapsedSec, state.timeLimitSec)
+        : elapsedSec;
+      state.responseTimes.push(recordedSec);
 
-      cards.forEach((c, i) => {
-        c.disabled = true;
-        if (current.options[i].ok) c.classList.add('is-right');
-        else if (i === choiceIdx) c.classList.add('is-wrong');
-        else c.classList.add('is-faded');
+      const q = state.questions[state.currentIndex];
+      const buttons = Array.from(el.choicesGrid.querySelectorAll('.choice-btn'));
+      const isCorrect = !isTimeout && selectedIndex >= 0 && q.choices[selectedIndex].isCorrect;
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (q.choices[idx].isCorrect) {
+          btn.classList.add('correct-ans');
+        } else if (idx === selectedIndex) {
+          btn.classList.add('wrong-ans');
+        } else {
+          btn.classList.add('dimmed');
+        }
       });
 
-      if (isOk) {
-        app.passed++;
-        app.streak++;
-        if (app.streak > app.maxStreak) app.maxStreak = app.streak;
-        fx.correct(app.streak);
+      if (isCorrect) {
+        state.score++;
+        state.combo++;
+        if (state.combo > state.maxCombo) state.maxCombo = state.combo;
 
-        dom.expTitle.textContent = '正解！';
-        dom.expBody.innerHTML = renderTextWithMath(current.raw.tip);
-        dom.proceedBtn.style.display = 'none';
-        dom.expBox.className = 'exp-box ok show';
+        sound.playCorrect(state.combo);
 
-        app.nextTimer = setTimeout(advanceSession, 700);
+        el.judgeMark.textContent = '○';
+        el.judgeOverlay.className = 'judge-overlay correct show';
+
+        if (state.combo >= 2) {
+          el.comboBadge.textContent = `${state.combo} COMBO!`;
+          el.comboBadge.classList.add('visible');
+          el.comboBadge.classList.remove('pop');
+          void el.comboBadge.offsetWidth;
+          el.comboBadge.classList.add('pop');
+        }
+
+        el.feedbackHeader.textContent = '正解！';
+        el.feedbackText.innerHTML = renderRichText(q.tip);
+        el.nextBtn.style.display = 'none';
+        el.feedbackPanel.className = 'feedback-panel is-correct visible';
+
+        state.autoNextTimeoutId = setTimeout(() => {
+          goToNextQuestion();
+        }, 650);
+
       } else {
-        app.streak = 0;
-        dom.streakPill.classList.remove('show');
-        fx.wrong();
+        state.combo = 0;
+        el.comboBadge.classList.remove('visible');
+        sound.playWrong();
 
-        app.mistakes.push({
-          raw: current.raw,
-          picked: timeout ? '時間切れ' : current.options[choiceIdx].expr
+        el.judgeMark.textContent = '×';
+        el.judgeOverlay.className = 'judge-overlay wrong show';
+
+        const userExpr = isTimeout ? '時間切れ' : q.choices[selectedIndex].expr;
+        state.wrongItems.push({
+          baseItem: q.baseItem,
+          promptExpr: q.promptExpr,
+          userExpr,
+          correctExpr: q.correctExpr,
+          tip: q.tip
         });
 
-        dom.expTitle.textContent = timeout ? '⏰ 時間切れ！' : '解説をチェックしよう';
-        dom.expBody.innerHTML = renderTextWithMath(current.raw.tip);
-        dom.proceedBtn.style.display = 'block';
-        dom.proceedBtn.textContent = app.idx + 1 >= app.deck.length ? '結果を見る' : '次の問題へ';
-        dom.expBox.className = 'exp-box ng show';
+        el.feedbackHeader.textContent = isTimeout ? '⏰ 時間切れ！' : 'おしい！ポイントを確認しよう';
+        el.feedbackText.innerHTML = renderRichText(q.tip);
+        el.nextBtn.style.display = 'block';
+        el.nextBtn.textContent = state.currentIndex + 1 >= state.questions.length
+          ? '結果を見る（Enter）'
+          : '次の問題へ（Enter）';
+        el.feedbackPanel.className = 'feedback-panel is-wrong visible';
       }
     }
 
-    // ------------------------------------------------------------------------
-    // 共通進行 & リザルト表示
-    // ------------------------------------------------------------------------
-    function advanceSession() {
-      stopAllTimers();
-      app.idx++;
-      if (app.idx < app.deck.length) {
-        loadQuizCard();
+    function goToNextQuestion() {
+      clearTimers();
+      state.currentIndex++;
+      if (state.currentIndex < state.questions.length) {
+        renderCurrentQuestion();
       } else {
-        renderSummary();
+        showResults();
       }
     }
 
-    function renderSummary() {
-      switchView('result');
-      fx.clear();
+    function showResults() {
+      el.progressFill.style.width = '100%';
+      showScreen('result');
 
-      const total = app.deck.length;
-      const rate = Math.round((app.passed / total) * 100);
+      const total = state.questions.length;
+      const accuracy = Math.round((state.score / total) * 100);
+      const avgTime = state.responseTimes.length > 0
+        ? (state.responseTimes.reduce((a, b) => a + b, 0) / state.responseTimes.length).toFixed(1)
+        : '0.0';
 
-      let grade = 'C';
-      let heading = '解説を見ながらもう一度チャレンジしよう！';
-      if (rate === 100) {
-        grade = 'S';
-        heading = 'パーフェクト！数値の指数を完全に理解しています！';
-      } else if (rate >= 80) {
-        grade = 'A';
-        heading = '素晴らしい成績！あと少しで満点です！';
-      } else if (rate >= 60) {
-        grade = 'B';
-        heading = '合格ライン！間違えた問題を復習して定着させよう！';
+      let rank = 'C';
+      let msg = 'まずは焦らず形を覚えよう！';
+      if (accuracy === 100 && Number(avgTime) <= 3.5) {
+        rank = 'S';
+        msg = '完璧！反射レベルで身についています！';
+      } else if (accuracy >= 80) {
+        rank = 'A';
+        msg = '素晴らしい！あと少しでパーフェクト！';
+      } else if (accuracy >= 60) {
+        rank = 'B';
+        msg = 'いい調子！間違えた問題を復習しよう！';
       }
 
-      dom.gradeCircle.textContent = grade;
-      dom.summaryHeading.textContent = heading;
-      dom.kpiScore.textContent = `${app.passed} / ${total}`;
-      dom.kpiRate.textContent = `${rate}%`;
+      sound.playFanfare(rank === 'S' || rank === 'A');
 
-      dom.kpiThirdLbl.textContent = '最大連続正解';
-      dom.kpiThirdVal.textContent = `${app.maxStreak}回`;
+      el.rankBadge.textContent = rank;
+      el.rankBadge.className = `rank-badge rank-${rank}`;
+      el.resultMessage.textContent = msg;
 
-      if (app.mistakes.length > 0) {
-        dom.revengeStartBtn.style.display = 'block';
-        dom.revengeNum.textContent = app.mistakes.length;
-        dom.mistakeSection.style.display = 'block';
-        dom.mistakeList.innerHTML = '';
+      el.statAccuracy.textContent = `${accuracy}% (${state.score}/${total})`;
+      el.statAvgTime.textContent = `${avgTime}秒`;
+      el.statMaxCombo.textContent = `${state.maxCombo}`;
 
-        app.mistakes.forEach(m => {
-          const div = document.createElement('div');
-          div.className = 'mistake-item';
-          const pickedHtml = m.picked === '時間切れ'
-            ? `<span style="font-size:0.8rem; color:var(--danger); font-weight:800;">${m.picked}</span>`
-            : `<span style="color:var(--danger); text-decoration:line-through; opacity:0.75;">${renderMath(m.picked)}</span>`;
+      if (state.wrongItems.length > 0) {
+        el.revengeBtn.style.display = 'flex';
+        el.wrongCountSpan.textContent = state.wrongItems.length;
+        el.reviewContainer.style.display = 'block';
 
-          div.innerHTML = `
-            <div class="mistake-top">
-              <div>${renderMath(m.raw.q)}</div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                ${pickedHtml}
-                <span style="color:var(--text-muted); font-size:0.9rem;">→</span>
-                <span style="color:var(--success); font-weight:700;">${renderMath(m.raw.ans)}</span>
+        el.reviewList.innerHTML = '';
+        state.wrongItems.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'review-card';
+          const userHtml = item.userExpr === '時間切れ'
+            ? `<span class="tag-wrong" style="text-decoration:none;">時間切れ</span>`
+            : `<span class="tag-wrong">${renderMath(item.userExpr)}</span>`;
+
+          card.innerHTML = `
+            <div class="review-row">
+              <div class="review-q">${renderMath(item.promptExpr)}</div>
+              <div class="review-ans-group">
+                ${userHtml}
+                <span style="color:#999;">→</span>
+                <span class="tag-correct">${renderMath(item.correctExpr)}</span>
               </div>
             </div>
-            <div class="review-tip">💡 ${renderTextWithMath(m.raw.tip)}</div>
+            <div class="review-exp">💡 ${renderRichText(item.tip)}</div>
           `;
-          dom.mistakeList.appendChild(div);
+          el.reviewList.appendChild(card);
         });
       } else {
-        dom.revengeStartBtn.style.display = 'none';
-        dom.mistakeSection.style.display = 'none';
+        el.revengeBtn.style.display = 'none';
+        el.reviewContainer.style.display = 'none';
       }
     }
 
     /**
      * ==========================================================================
-     * 5. イベント設定
+     * 5. イベントリスナー & 初期化
      * ==========================================================================
      */
-    dom.soundBtn.addEventListener('click', () => {
-      fx.muted = !fx.muted;
-      dom.soundEmoji.textContent = fx.muted ? '🔇' : '🔊';
-      dom.soundText.textContent = fx.muted ? '音なし' : '音あり';
-      if (!fx.muted) fx.click();
+    el.modeLabelToExp.innerHTML = `分数・累乗根 → ${renderMath('a^r')}`;
+    el.modeLabelFromExp.innerHTML = `${renderMath('a^r')} → 分数・累乗根`;
+    updateStartButtonUI();
+
+    el.soundToggleBtn.addEventListener('click', () => {
+      const isMuted = sound.toggleMute();
+      el.soundToggleBtn.classList.toggle('muted', isMuted);
+      el.soundIcon.textContent = isMuted ? '🔇' : '🔊';
+      el.soundLabel.textContent = isMuted ? '音なし' : '音あり';
+      if (!isMuted) sound.playTap();
     });
 
-    dom.categorySelector.addEventListener('click', (e) => {
-      const btn = e.target.closest('.cat-btn');
+    el.modeSelector.addEventListener('click', (e) => {
+      const btn = e.target.closest('.mode-pill');
       if (!btn) return;
-      fx.click();
-      dom.categorySelector.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      sound.playTap();
+      el.modeSelector.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      app.category = btn.dataset.cat;
-      updateFilterCounts();
+      state.selectedMode = btn.dataset.mode;
+      updateStartButtonUI();
     });
 
-    dom.levelSelector.addEventListener('click', (e) => {
-      const btn = e.target.closest('.chip-btn');
+    el.levelSelector.addEventListener('click', (e) => {
+      const btn = e.target.closest('.option-pill');
       if (!btn) return;
-      fx.click();
-      dom.levelSelector.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      sound.playTap();
+      el.levelSelector.querySelectorAll('.option-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      app.level = btn.dataset.level;
-      updateFilterCounts();
+      state.selectedLevel = btn.dataset.level;
+      updateStartButtonUI();
     });
 
-    dom.numSelector.addEventListener('click', (e) => {
-      const btn = e.target.closest('.chip-btn');
+    el.countSelector.addEventListener('click', (e) => {
+      const btn = e.target.closest('.option-pill');
       if (!btn) return;
-      fx.click();
-      dom.numSelector.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      sound.playTap();
+      el.countSelector.querySelectorAll('.option-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      app.count = Number(btn.dataset.num);
-      updateFilterCounts();
+      state.questionsPerRound = Number(btn.dataset.count);
+      updateStartButtonUI();
     });
 
-    dom.secSelector.addEventListener('click', (e) => {
-      const btn = e.target.closest('.chip-btn');
+    el.timeSelector.addEventListener('click', (e) => {
+      const btn = e.target.closest('.option-pill');
       if (!btn) return;
-      fx.click();
-      dom.secSelector.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      sound.playTap();
+      el.timeSelector.querySelectorAll('.option-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      app.timeSec = Number(btn.dataset.sec);
+      state.timeLimitSec = Number(btn.dataset.time);
     });
 
-    dom.startSessionBtn.addEventListener('click', () => startSession());
-    dom.abortQuizBtn.addEventListener('click', () => { stopAllTimers(); switchView('home'); });
-    dom.proceedBtn.addEventListener('click', () => { fx.click(); advanceSession(); });
+    el.startBtn.addEventListener('click', () => startQuiz());
 
-    dom.revengeStartBtn.addEventListener('click', () => {
-      const revengeItems = shuffleArray(app.mistakes.map(m => m.raw));
-      startSession(revengeItems);
+    el.quitBtn.addEventListener('click', () => {
+      clearTimers();
+      sound.playTap();
+      showScreen('start');
     });
-    dom.replayBtn.addEventListener('click', () => startSession());
-    dom.backHomeBtn.addEventListener('click', () => switchView('home'));
 
-    // キーボード操作（PCでの授業提示や演習用）
+    el.nextBtn.addEventListener('click', () => {
+      sound.playTap();
+      goToNextQuestion();
+    });
+
+    el.revengeBtn.addEventListener('click', () => {
+      const revengeList = shuffle(state.wrongItems.map(w => w.baseItem));
+      startQuiz(revengeList);
+    });
+
+    el.retryBtn.addEventListener('click', () => startQuiz());
+
+    el.homeBtn.addEventListener('click', () => {
+      sound.playTap();
+      showScreen('start');
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (dom.views.quiz.classList.contains('active')) {
-        if (!app.locked) {
-          const map = { '1': 0, '2': 1, '3': 2, '4': 3 };
-          if (e.key in map) {
-            e.preventDefault();
-            submitQuizAnswer(map[e.key]);
-          }
-        } else if ((e.key === 'Enter' || e.key === ' ') && dom.proceedBtn.style.display !== 'none') {
+      if (!el.screens.quiz.classList.contains('active')) return;
+
+      if (!state.isAnswered) {
+        const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+        const lower = e.key.toLowerCase();
+        if (lower in keyMap) {
           e.preventDefault();
-          advanceSession();
+          handleAnswer(keyMap[lower]);
+        }
+      } else {
+        if ((e.key === 'Enter' || e.key === ' ') && el.nextBtn.style.display !== 'none') {
+          e.preventDefault();
+          goToNextQuestion();
         }
       }
     });
